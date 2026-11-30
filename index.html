@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daydot" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <title>Daydot — Cute Monthly Habit &amp; Routine Tracker</title>
+
+  <!-- Bubbly Rounded Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Quicksand', 'sans-serif'],
+            display: ['Quicksand', 'Nunito', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFBF5',
+            creamSoft: '#FAF3E8',
+            creamDark: '#EFE4D6',
+            ink: '#4E3A32',
+            inkLight: '#8E7970',
+          },
+          boxShadow: {
+            soft: '0 8px 24px -6px rgba(139, 115, 100, 0.11)',
+            card: '0 4px 14px -4px rgba(139, 115, 100, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F4EDE4;
+      background-image: radial-gradient(#E6D9CC 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      font-family: 'Nunito', sans-serif;
+      color: #3A3232;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Bouncy tactile micro-interaction */
+    .bounce-tap {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bounce-tap:active {
+      transform: scale(0.92);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.78); opacity: 0; }
+      70% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes slideUpSheet {
+      0% { transform: translateY(100%); }
+      100% { transform: translateY(0); }
+    }
+    .animate-sheet {
+      animation: slideUpSheet 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade {
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    /* Celebratory Sparkle Particle */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 14px;
+      user-select: none;
+      animation: sparkleFly 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Kawaii Micro-Animations */
+    @keyframes jellyBounce {
+      0% { transform: scale(1, 1); }
+      25% { transform: scale(1.22, 0.82); }
+      50% { transform: scale(0.88, 1.18); }
+      75% { transform: scale(1.08, 0.94); }
+      100% { transform: scale(1, 1); }
+    }
+    .anim-jelly {
+      animation: jellyBounce 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes lullabySway {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg) translateY(-1px); }
+      55% { transform: rotate(9deg) translateY(-2px); }
+      80% { transform: rotate(-5deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .anim-sway {
+      animation: lullabySway 0.7s ease-in-out;
+    }
+
+    @keyframes cozySquish {
+      0% { transform: scale(1, 1); }
+      40% { transform: scale(1.14, 0.84) translateY(2px); }
+      75% { transform: scale(0.95, 1.05); }
+      100% { transform: scale(1, 1); }
+    }
+    .anim-squish {
+      animation: cozySquish 0.42s ease-out;
+    }
+
+    .zzz-bubble {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      color: #D9822B;
+      text-shadow: 0 1px 0 #FFFDF8;
+      user-select: none;
+      animation: zzzFloat 0.95s ease-out forwards;
+    }
+
+    @keyframes zzzFloat {
+      0% { transform: translate(0, 0) scale(0.6) rotate(-8deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(12deg); opacity: 0; }
+    }
+
+    /* Mobile-first full-screen shell, centered iPhone frame on desktop */
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #FFFBF5;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-top: env(safe-area-inset-top);
+    }
+
+    @media (min-width: 520px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px 16px;
+      }
+      .app-shell {
+        width: 414px;
+        height: 852px;
+        min-height: 0;
+        max-height: 94vh;
+        border-radius: 44px;
+        overflow: hidden;
+        padding-top: 0;
+        box-shadow: 0 25px 60px -15px rgba(80, 62, 52, 0.22), 0 0 0 10px #2B2525, 0 0 0 12px #E8DFD7;
+      }
+    }
+
+    /* Hide number input spinners cleanly */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main iPhone-Style App Shell -->
+  <div id="app" class="app-shell">
+
+    <!-- Decorative iOS Status Bar (Desktop Preview Only) -->
+    <div class="hidden sm:flex items-center justify-between px-7 pt-3 pb-1 bg-cream select-none shrink-0">
+      <span id="status-time" class="text-xs font-extrabold text-ink/70">9:41</span>
+      <div class="w-24 h-5 bg-[#2B2525] rounded-full"></div>
+      <div class="flex items-center gap-1.5 text-ink/70">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21z"/></svg>
+        <div class="w-5 h-2.5 border border-ink/60 rounded-[4px] p-[1.5px] flex items-center">
+          <div class="w-full h-full bg-ink/70 rounded-[2px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- App Header -->
+    <header class="px-5 pt-3.5 pb-2 flex items-center justify-between bg-cream shrink-0">
+      <div class="flex items-center gap-2.5">
+        <!-- Custom Daydot Kawaii Logo Mark -->
+        <div class="w-10 h-10 rounded-2xl bg-white shadow-card border border-creamDark flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8">
+            <rect x="4" y="4" width="32" height="32" rx="10" fill="#FFF7EC" stroke="#4E3A32" stroke-width="2.2"/>
+            <!-- Joyful trio of pastel kawaii dots (coral, mint, lavender) -->
+            <circle cx="14.5" cy="16" r="4.6" fill="#FFAAA5" stroke="#4E3A32" stroke-width="2"/>
+            <circle cx="25.5" cy="16" r="4.6" fill="#A8E6CF" stroke="#4E3A32" stroke-width="2"/>
+            <circle cx="20" cy="25.5" r="4.8" fill="#DDD6FE" stroke="#4E3A32" stroke-width="2"/>
+            <!-- Tiny specular highlights -->
+            <circle cx="13.2" cy="14.7" r="1.1" fill="#FFFFFF"/>
+            <circle cx="24.2" cy="14.7" r="1.1" fill="#FFFFFF"/>
+            <circle cx="18.7" cy="24.2" r="1.1" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-xl font-extrabold tracking-tight text-ink flex items-center">
+            <span>Daydot</span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#FF9BB3] ml-1 mb-0.5"></span>
+          </h1>
+          <p class="text-[11px] font-bold text-inkLight -mt-0.5">little daily marks</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Quick Copy Summary -->
+        <button id="btn-header-copy" title="Copy Monthly Summary" class="bounce-tap w-10 h-10 rounded-2xl bg-white shadow-card border border-creamDark flex items-center justify-center text-ink hover:bg-creamSoft">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+        </button>
+        <!-- Manage Profile -->
+        <button id="btn-header-manage" title="Manage Profile" class="bounce-tap w-10 h-10 rounded-2xl bg-white shadow-card border border-creamDark flex items-center justify-center text-ink hover:bg-creamSoft">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar px-4 pb-24">
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: CALENDAR TAB                                                -->
+      <!-- =================================================================== -->
+      <section id="view-calendar" class="space-y-3.5">
+
+        <!-- Horizontal Profile Switcher Pills -->
+        <div class="pt-0.5">
+          <div id="profile-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-0.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Month Navigation Bar -->
+        <div class="bg-white rounded-3xl p-2 shadow-card border border-creamDark/80 flex items-center justify-between">
+          <button id="btn-prev-month" class="bounce-tap w-11 h-11 rounded-2xl bg-creamSoft hover:bg-creamDark/70 flex items-center justify-center text-ink" aria-label="Previous Month">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <h2 id="current-month-label" class="font-display text-base font-extrabold text-ink">Month Year</h2>
+            <button id="btn-today" class="bounce-tap text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-creamDark/80 text-ink hover:bg-creamDark">
+              Today
+            </button>
+          </div>
+
+          <button id="btn-next-month" class="bounce-tap w-11 h-11 rounded-2xl bg-creamSoft hover:bg-creamDark/70 flex items-center justify-center text-ink" aria-label="Next Month">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Monthly Calendar Card -->
+        <div class="bg-white rounded-[28px] p-3.5 shadow-soft border border-creamDark/70">
+          <!-- Mode Hint & Quick Tap Toggle -->
+          <div class="flex items-center justify-between mb-2.5 px-1 gap-2">
+            <span id="calendar-mode-hint" class="text-[11px] font-bold text-inkLight truncate">Tap a day to mark</span>
+            <button id="btn-quicktap-toggle" class="bounce-tap shrink-0 flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-creamSoft text-ink border border-creamDark">
+              <span id="quicktap-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="quicktap-text">Quick Tap: On</span>
+            </button>
+          </div>
+
+          <!-- Weekday Headers -->
+          <div class="grid grid-cols-7 gap-1 mb-1.5 text-center">
+            <div class="text-[11px] font-extrabold text-rose-400">Sun</div>
+            <div class="text-[11px] font-extrabold text-inkLight">Mon</div>
+            <div class="text-[11px] font-extrabold text-inkLight">Tue</div>
+            <div class="text-[11px] font-extrabold text-inkLight">Wed</div>
+            <div class="text-[11px] font-extrabold text-inkLight">Thu</div>
+            <div class="text-[11px] font-extrabold text-inkLight">Fri</div>
+            <div class="text-[11px] font-extrabold text-sky-400">Sat</div>
+          </div>
+
+          <!-- Calendar Grid -->
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Compact Cute Legend Strip -->
+          <div id="calendar-legend" class="mt-3 pt-2.5 border-t border-creamDark/70 flex items-center justify-center flex-wrap gap-x-3 gap-y-1.5 text-[10px] font-extrabold text-inkLight">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Selected Day Editor Panel -->
+        <div id="selected-day-card" class="bg-white rounded-[28px] p-4 shadow-soft border border-creamDark/70 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-inkLight">Selected Day</p>
+              <h3 id="selected-date-title" class="font-display text-base font-extrabold text-ink">Today</h3>
+            </div>
+            <span id="selected-status-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-creamSoft text-inkLight shrink-0">
+              Unmarked
+            </span>
+          </div>
+
+          <!-- Dynamic Action Controls (Gym / Yoga / Standard / Billing) -->
+          <div id="selected-day-controls">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Auto-Saving Daily Note Input -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between mb-1 px-0.5">
+              <label for="day-note-input" class="text-[11px] font-extrabold text-inkLight">Daily Note</label>
+              <span id="note-autosave-status" class="text-[10px] font-bold text-emerald-500 opacity-0 transition-opacity">Saved ✓</span>
+            </div>
+            <input id="day-note-input" type="text" maxlength="100" placeholder="Add a note (auto-saves as you type)..."
+              class="w-full bg-creamSoft border border-creamDark rounded-2xl px-3.5 py-2.5 text-xs font-bold text-ink placeholder-inkLight/70 focus:outline-none focus:ring-2 focus:ring-amber-300/60" />
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: TODAY DASHBOARD TAB                                         -->
+      <!-- =================================================================== -->
+      <section id="view-today" class="hidden space-y-3.5 pt-1">
+        <div class="bg-white rounded-[26px] p-4 shadow-card border border-creamDark/80 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-inkLight">Daily Check-In</p>
+            <h2 id="today-header-date" class="font-display text-lg font-extrabold text-ink">Today</h2>
+          </div>
+          <span class="text-2xl">🌤️</span>
+        </div>
+
+        <!-- All Profiles Today Cards -->
+        <div id="today-cards-container" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <button id="btn-today-add-profile" class="bounce-tap w-full py-3.5 rounded-3xl border-2 border-dashed border-creamDark text-inkLight font-extrabold text-xs flex items-center justify-center gap-2 hover:bg-white/70">
+          <span class="text-base">➕</span>
+          <span>Create a New Profile</span>
+        </button>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: INSIGHTS TAB                                                -->
+      <!-- =================================================================== -->
+      <section id="view-insights" class="hidden space-y-3.5 pt-1">
+        <!-- Month Switcher for Insights -->
+        <div class="bg-white rounded-3xl p-2 shadow-card border border-creamDark/80 flex items-center justify-between">
+          <button id="btn-ins-prev" class="bounce-tap w-11 h-11 rounded-2xl bg-creamSoft hover:bg-creamDark/70 flex items-center justify-center text-ink">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="text-center">
+            <h2 id="ins-month-label" class="font-display text-base font-extrabold text-ink">Month Year</h2>
+            <p class="text-[10px] font-bold text-inkLight">Monthly Insights &amp; Summary</p>
+          </div>
+          <button id="btn-ins-next" class="bounce-tap w-11 h-11 rounded-2xl bg-creamSoft hover:bg-creamDark/70 flex items-center justify-center text-ink">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Copy Full Monthly Report CTA -->
+        <button id="btn-copy-full-report" class="bounce-tap w-full py-3.5 px-4 rounded-3xl bg-ink text-white font-extrabold text-xs shadow-soft flex items-center justify-center gap-2">
+          <span>📋</span>
+          <span>Copy Monthly Summary (WhatsApp / Notes)</span>
+        </button>
+
+        <!-- Per-Profile Insights Cards -->
+        <div id="insights-cards-container" class="space-y-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom iOS-Style Floating Tab Bar (3 Views) -->
+    <nav class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-creamDark/80 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-around z-20">
+      <button id="tab-calendar" class="bounce-tap flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl min-h-[48px] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="4" ry="4"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="text-[11px] font-extrabold">Calendar</span>
+      </button>
+
+      <button id="tab-today" class="bounce-tap flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl min-h-[48px] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px] font-extrabold">Today</span>
+      </button>
+
+      <button id="tab-insights" class="bounce-tap flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl min-h-[48px] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="text-[11px] font-extrabold">Insights</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: ADD / EDIT PROFILE                                           -->
+    <!-- =================================================================== -->
+    <div id="modal-profile" class="hidden absolute inset-0 z-40 bg-ink/35 backdrop-blur-[2px] flex items-end justify-center animate-fade">
+      <div class="w-full bg-cream rounded-t-[32px] p-5 pb-7 shadow-2xl max-h-[90%] overflow-y-auto no-scrollbar animate-sheet">
+        <div class="w-10 h-1.5 bg-creamDark rounded-full mx-auto mb-3.5"></div>
+
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="modal-profile-title" class="font-display text-lg font-extrabold text-ink">New Profile</h3>
+          <button id="btn-close-profile-modal" class="bounce-tap w-9 h-9 rounded-full bg-creamDark/70 flex items-center justify-center text-ink text-sm font-bold">✕</button>
+        </div>
+
+        <form id="profile-form" class="space-y-4">
+          <input type="hidden" id="input-profile-id" />
+
+          <!-- Profile Type Selector -->
+          <div>
+            <label class="block text-xs font-extrabold text-inkLight mb-1.5">Tracker Style</label>
+            <div id="profile-type-grid" class="grid grid-cols-2 gap-2">
+              <button type="button" data-type="standard" class="type-btn bounce-tap p-2.5 rounded-2xl border-2 text-left transition-all">
+                <p class="text-xs font-extrabold text-ink">✅ Standard</p>
+                <p class="text-[10px] font-bold text-inkLight">Simple Yes / No</p>
+              </button>
+              <button type="button" data-type="gym" class="type-btn bounce-tap p-2.5 rounded-2xl border-2 text-left transition-all">
+                <p class="text-xs font-extrabold text-ink">🏋️ Multi-Status</p>
+                <p class="text-[10px] font-bold text-inkLight">Went / Missed / 3rd</p>
+              </button>
+              <button type="button" data-type="yoga" class="type-btn bounce-tap p-2.5 rounded-2xl border-2 text-left transition-all">
+                <p class="text-xs font-extrabold text-ink">🧘 Twice-a-Day</p>
+                <p class="text-[10px] font-bold text-inkLight">2 sessions + mins</p>
+              </button>
+              <button type="button" data-type="billing" class="type-btn bounce-tap p-2.5 rounded-2xl border-2 text-left transition-all">
+                <p class="text-xs font-extrabold text-ink">🥛 Daily ₹ Bill</p>
+                <p class="text-[10px] font-bold text-inkLight">Yes / No + ₹ rate</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Profile Name -->
+          <div>
+            <label class="block text-xs font-extrabold text-inkLight mb-1.5">Profile Name</label>
+            <input id="input-profile-name" type="text" required maxlength="24" placeholder="e.g. Skincare, Reading, Water"
+              class="w-full bg-white border border-creamDark rounded-2xl px-4 py-2.5 text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-amber-300/70" />
+          </div>
+
+          <!-- Emoji Picker -->
+          <div>
+            <label class="block text-xs font-extrabold text-inkLight mb-1.5">Choose an Emoji</label>
+            <div id="emoji-picker-grid" class="grid grid-cols-7 gap-2"></div>
+          </div>
+
+          <!-- Pastel Theme Picker -->
+          <div>
+            <label class="block text-xs font-extrabold text-inkLight mb-1.5">Pastel Color Theme</label>
+            <div id="theme-picker-grid" class="grid grid-cols-6 gap-2"></div>
+          </div>
+
+          <!-- Conditional Fields: Labels for Standard / Billing / Gym -->
+          <div id="field-binary-labels" class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-extrabold text-inkLight mb-1">"Yes" Label</label>
+              <input id="input-yes-label" type="text" maxlength="16" placeholder="Yes"
+                class="w-full bg-white border border-creamDark rounded-2xl px-3 py-2 text-xs font-bold text-ink" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-inkLight mb-1">"No" Label</label>
+              <input id="input-no-label" type="text" maxlength="16" placeholder="No"
+                class="w-full bg-white border border-creamDark rounded-2xl px-3 py-2 text-xs font-bold text-ink" />
+            </div>
+          </div>
+
+          <!-- Conditional Field: 3rd Status Label (for Gym / Multi-Status) -->
+          <div id="field-third-label" class="hidden">
+            <label class="block text-xs font-extrabold text-inkLight mb-1">3rd Status Label (Streak-Safe)</label>
+            <input id="input-third-label" type="text" maxlength="20" placeholder="Trainer Absent"
+              class="w-full bg-white border border-creamDark rounded-2xl px-3.5 py-2 text-xs font-bold text-ink" />
+          </div>
+
+          <!-- Conditional Field: Daily Rate (for Billing) -->
+          <div id="field-daily-rate" class="hidden">
+            <label class="block text-xs font-extrabold text-inkLight mb-1">Daily Rate (₹ per Yes day)</label>
+            <input id="input-daily-rate" type="number" min="0" step="any" placeholder="70"
+              class="w-full bg-white border border-creamDark rounded-2xl px-3.5 py-2 text-xs font-bold text-ink" />
+          </div>
+
+          <!-- Submit & Delete -->
+          <div class="flex items-center gap-2 pt-2">
+            <button id="btn-delete-profile" type="button" class="hidden bounce-tap px-4 py-3 rounded-2xl bg-rose-100 text-rose-600 font-extrabold text-xs">
+              Delete
+            </button>
+            <button type="submit" class="bounce-tap flex-1 py-3 rounded-2xl bg-ink text-white font-extrabold text-sm shadow-soft">
+              Save Profile
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: MANAGE CURRENT PROFILE                                       -->
+    <!-- =================================================================== -->
+    <div id="modal-manage" class="hidden absolute inset-0 z-40 bg-ink/35 backdrop-blur-[2px] flex items-end justify-center animate-fade">
+      <div class="w-full bg-cream rounded-t-[32px] p-5 pb-7 shadow-2xl animate-sheet space-y-3">
+        <div class="w-10 h-1.5 bg-creamDark rounded-full mx-auto mb-2"></div>
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="font-display text-lg font-extrabold text-ink">Manage Profile</h3>
+          <button id="btn-close-manage" class="bounce-tap w-9 h-9 rounded-full bg-creamDark/70 flex items-center justify-center text-ink text-sm font-bold">✕</button>
+        </div>
+
+        <button id="btn-manage-edit" class="bounce-tap w-full bg-white border border-creamDark rounded-2xl p-3.5 flex items-center gap-3 text-left shadow-card">
+          <span class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-base">✏️</span>
+          <div>
+            <p class="text-sm font-extrabold text-ink">Edit Current Profile</p>
+            <p class="text-[11px] font-bold text-inkLight">Change name, emoji, color, labels or rate</p>
+          </div>
+        </button>
+
+        <button id="btn-manage-copy" class="bounce-tap w-full bg-white border border-creamDark rounded-2xl p-3.5 flex items-center gap-3 text-left shadow-card">
+          <span class="w-10 h-10 rounded-xl bg-sky-100 flex items-center justify-center text-base">📋</span>
+          <div>
+            <p class="text-sm font-extrabold text-ink">Copy Monthly Summary</p>
+            <p class="text-[11px] font-bold text-inkLight">Formatted for WhatsApp or Notes</p>
+          </div>
+        </button>
+
+        <button id="btn-manage-clear-month" class="bounce-tap w-full bg-white border border-rose-100 rounded-2xl p-3.5 flex items-center gap-3 text-left shadow-card">
+          <span class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-base">🧹</span>
+          <div>
+            <p class="text-sm font-extrabold text-rose-600">Clear This Month's Entries</p>
+            <p id="clear-month-sub" class="text-[11px] font-bold text-inkLight">Reset all markings for this month</p>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Custom Confirm Dialog -->
+    <div id="modal-confirm" class="hidden absolute inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-6 animate-fade">
+      <div class="w-full max-w-xs bg-white rounded-[28px] p-5 shadow-2xl text-center space-y-3 animate-pop">
+        <div class="text-3xl">🥺</div>
+        <h4 id="confirm-title" class="font-display text-base font-extrabold text-ink">Are you sure?</h4>
+        <p id="confirm-message" class="text-xs font-bold text-inkLight leading-relaxed">This action cannot be undone.</p>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button id="btn-confirm-cancel" class="bounce-tap py-3 rounded-2xl bg-creamSoft text-ink font-extrabold text-xs">Cancel</button>
+          <button id="btn-confirm-ok" class="bounce-tap py-3 rounded-2xl bg-rose-500 text-white font-extrabold text-xs shadow-sm">Yes, Do It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 absolute top-14 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-extrabold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+      Saved!
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * Daydot — Cute Monthly Habit & Routine Tracker
+     * Storage Key: daydot_state_v1 (auto-migrates legacy mochitrack data if present)
+     */
+
+    const STORAGE_KEY = 'daydot_state_v1';
+    const LEGACY_KEYS = ['mochitrack_v3_data', 'mochitrack_v2_data'];
+    const EMOJI_LIST = ['🏋️', '🧘', '🥛', '🏃', '💧', '🥗', '📚', '💊', '🧹', '📰', '🐾', '🪴', '✨', '🎯'];
+    const DURATION_CHIPS = [15, 20, 30, 45, 60];
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    // =========================================================================
+    // HANDCRAFTED KAWAII STICKER SVG ICON SYSTEM (viewBox="0 0 48 48")
+    // Thick soft cocoa outlines (#4E3A32), juicy pastel fills, rosy cheeks (#FF9BB3),
+    // and crisp white specular highlights for 22px tiles and 30-34px buttons.
+    // =========================================================================
+    const KAWAII_SVGS = {
+      // 1. Gym Profile Tab Icon: Cute pastel coral-and-mint dumbbell with smiling eyes & blush
+      gym_profile: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <rect x="14" y="20" width="20" height="8" rx="4" fill="#FFF2D6" stroke="#4E3A32" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="7" y="13" width="9" height="22" rx="4.5" fill="#A8E6CF" stroke="#4E3A32" stroke-width="2.8"/>
+          <rect x="3" y="17" width="5" height="14" rx="2.5" fill="#FFAAA5" stroke="#4E3A32" stroke-width="2.6"/>
+          <rect x="32" y="13" width="9" height="22" rx="4.5" fill="#A8E6CF" stroke="#4E3A32" stroke-width="2.8"/>
+          <rect x="40" y="17" width="5" height="14" rx="2.5" fill="#FFAAA5" stroke="#4E3A32" stroke-width="2.6"/>
+          <!-- Specular highlights -->
+          <path d="M10.5 16.5V20" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M35.5 16.5V20" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Cute face on center bar -->
+          <circle cx="20.5" cy="23.5" r="1.4" fill="#4E3A32"/>
+          <circle cx="27.5" cy="23.5" r="1.4" fill="#4E3A32"/>
+          <path d="M22.5 25.2C23.3 26.2 24.7 26.2 25.5 25.2" stroke="#4E3A32" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="18.2" cy="25.2" rx="1.7" ry="1.1" fill="#FF9BB3"/>
+          <ellipse cx="29.8" cy="25.2" rx="1.7" ry="1.1" fill="#FF9BB3"/>
+        </svg>
+      `,
+
+      // 2. Gym "Went" Icon (HIGHLIGHT): Blushing mochi-bear in pastel pink sweatband lifting mint dumbbell overhead + sparkles
+      gym_went: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <!-- Twinkling golden sparkles -->
+          <path d="M8 7L9.2 9.6L11.8 10.8L9.2 12L8 14.6L6.8 12L4.2 10.8L6.8 9.6L8 7Z" fill="#FFD166" stroke="#4E3A32" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M40.5 6.5L41.4 8.5L43.4 9.4L41.4 10.3L40.5 12.3L39.6 10.3L37.6 9.4L39.6 8.5L40.5 6.5Z" fill="#FFD166" stroke="#4E3A32" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- Overhead Mint Dumbbell -->
+          <path d="M13 13H35" stroke="#4E3A32" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="8.5" y="7.5" width="7" height="11" rx="3.5" fill="#9AE6B4" stroke="#4E3A32" stroke-width="2.6"/>
+          <rect x="32.5" y="7.5" width="7" height="11" rx="3.5" fill="#9AE6B4" stroke="#4E3A32" stroke-width="2.6"/>
+          <path d="M11 10.2V12.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M35 10.2V12.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Raised cute bear arms -->
+          <path d="M15 27C12.5 23 13 17.5 16 14.5" stroke="#4E3A32" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M15 27C12.5 23 13 17.5 16 14.5" stroke="#FFF4E6" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M33 27C35.5 23 35 17.5 32 14.5" stroke="#4E3A32" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M33 27C35.5 23 35 17.5 32 14.5" stroke="#FFF4E6" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Bear Ears -->
+          <circle cx="15.5" cy="21" r="4.2" fill="#FFF4E6" stroke="#4E3A32" stroke-width="2.6"/>
+          <circle cx="32.5" cy="21" r="4.2" fill="#FFF4E6" stroke="#4E3A32" stroke-width="2.6"/>
+          <!-- Chubby Mochi-Bear Head/Body -->
+          <rect x="12" y="19.5" width="24" height="23.5" rx="11.5" fill="#FFF4E6" stroke="#4E3A32" stroke-width="2.8"/>
+          <!-- Pastel Pink Sweatband -->
+          <path d="M13 24.5C18 22.8 30 22.8 35 24.5V28.2C30 26.6 18 26.6 13 28.2V24.5Z" fill="#FFB3C6" stroke="#4E3A32" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M21 25.3H27" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Happy ^ ^ Eyes -->
+          <path d="M17.5 33C18.3 31.3 20.2 31.3 21 33" stroke="#4E3A32" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M27 33C27.8 31.3 29.7 31.3 30.5 33" stroke="#4E3A32" stroke-width="2.3" stroke-linecap="round"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="16.2" cy="35.6" rx="2.3" ry="1.5" fill="#FF9BB3"/>
+          <ellipse cx="31.8" cy="35.6" rx="2.3" ry="1.5" fill="#FF9BB3"/>
+          <!-- Happy Smile -->
+          <path d="M21.8 35.5C22.8 37.3 25.2 37.3 26.2 35.5" stroke="#4E3A32" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      // 3. Gym "Trainer Absent" Icon (HIGHLIGHT): Sleepy buttercup coach's whistle with sky-blue lanyard, u u eyes, o mouth, warm amber zZz
+      gym_absent: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <!-- Sky-blue lanyard loop -->
+          <path d="M11 26C5.5 26 4.5 18 9.5 16.5C12.5 15.5 14 18.5 13 22" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"/>
+          <path d="M11 26C5.5 26 4.5 18 9.5 16.5C12.5 15.5 14 18.5 13 22" stroke="#4E3A32" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Whistle Body in Sunny Buttercup Yellow -->
+          <path d="M11 23C11 19.5 13.8 18 18 18H36.5C39.2 18 41 19.8 41 22.2V25.5C41 27.2 39.6 28.5 37.8 28.5H33.5C32.2 35.2 26.5 39.8 19.8 39.8C12.6 39.8 7.5 34.5 7.5 27.8C7.5 25.6 8.8 23.8 11 23Z" fill="#FFE082" stroke="#4E3A32" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Whistle top notch -->
+          <path d="M27 18V22.5H32V18" fill="#FFD166" stroke="#4E3A32" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- White Specular Highlight -->
+          <path d="M12.5 23.5C14 21.8 16.5 21 19.5 21" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Sleepy u u eyes -->
+          <path d="M14.2 29.2C14.9 30.8 16.9 30.8 17.6 29.2" stroke="#4E3A32" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M22.2 29.2C22.9 30.8 24.9 30.8 25.6 29.2" stroke="#4E3A32" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Rosy cheeks -->
+          <ellipse cx="13" cy="32.2" rx="2.1" ry="1.3" fill="#FF9BB3"/>
+          <ellipse cx="26.8" cy="32.2" rx="2.1" ry="1.3" fill="#FF9BB3"/>
+          <!-- Peaceful tiny o mouth -->
+          <circle cx="19.9" cy="33.4" r="1.7" fill="#FF9BB3" stroke="#4E3A32" stroke-width="1.8"/>
+          <!-- Cute floating zZz in warm amber -->
+          <text x="27" y="14.5" font-family="Quicksand, sans-serif" font-weight="800" font-size="9" fill="#D9822B">z</text>
+          <text x="33.5" y="11.5" font-family="Quicksand, sans-serif" font-weight="800" font-size="11" fill="#D9822B">Z</text>
+          <text x="40.5" y="8.5" font-family="Quicksand, sans-serif" font-weight="800" font-size="8" fill="#D9822B">z</text>
+        </svg>
+      `,
+
+      // 4. Gym "Missed" Icon: Cute pouty blushing peach cloud/mochi with shy eyes & sky-blue sweatdrop
+      gym_missed: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <!-- Fluffy Peach Cloud/Mochi -->
+          <path d="M14 37H34.5C39.2 37 42.5 33.6 42.5 29.2C42.5 25.2 39.6 22 35.8 21.5C34.8 15.8 29.8 11.5 23.8 11.5C18.5 11.5 14 14.9 12.4 19.7C8.4 20.5 5.5 24 5.5 28.4C5.5 33.2 9.2 37 14 37Z" fill="#FFD1C7" stroke="#4E3A32" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- White highlight -->
+          <path d="M16.5 17.5C18.2 15.6 20.8 14.8 23.2 15" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Shy eyes -->
+          <circle cx="18.8" cy="26.5" r="2" fill="#4E3A32"/>
+          <circle cx="18.2" cy="25.8" r="0.7" fill="#FFFFFF"/>
+          <circle cx="29.2" cy="26.5" r="2" fill="#4E3A32"/>
+          <circle cx="28.6" cy="25.8" r="0.7" fill="#FFFFFF"/>
+          <!-- Rosy cheeks -->
+          <ellipse cx="15.2" cy="29.6" rx="2.3" ry="1.4" fill="#FF9BB3"/>
+          <ellipse cx="32.8" cy="29.6" rx="2.3" ry="1.4" fill="#FF9BB3"/>
+          <!-- Tiny curved frown -->
+          <path d="M21.8 31.2C23 29.7 25 29.7 26.2 31.2" stroke="#4E3A32" stroke-width="2.1" stroke-linecap="round"/>
+          <!-- Pastel sky-blue sweatdrop -->
+          <path d="M38.5 11.5C38.5 11.5 42 15.8 42 18C42 19.9 40.4 21.5 38.5 21.5C36.6 21.5 35 19.9 35 18C35 15.8 38.5 11.5 38.5 11.5Z" fill="#BAE6FD" stroke="#4E3A32" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      `,
+
+      // 5. Clear Icon: Two-tone pastel pink-and-lavender eraser with tiny happy face & sparkle
+      clear: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <!-- Sparkle -->
+          <path d="M38.5 9L39.5 11.5L42 12.5L39.5 13.5L38.5 16L37.5 13.5L35 12.5L37.5 11.5L38.5 9Z" fill="#FFD166" stroke="#4E3A32" stroke-width="1.3" stroke-linejoin="round"/>
+          <!-- Tilted Eraser Group -->
+          <g transform="rotate(-14 24 25)">
+            <rect x="10" y="13" width="28" height="24" rx="6" fill="#FFB3C6" stroke="#4E3A32" stroke-width="2.8"/>
+            <path d="M10 23H38V31C38 34.3 35.3 37 32 37H16C12.7 37 10 34.3 10 31V23Z" fill="#DDD6FE" stroke="#4E3A32" stroke-width="2.8"/>
+            <path d="M14.5 16.5H20" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <!-- Tiny happy face -->
+            <circle cx="19.5" cy="29.5" r="1.5" fill="#4E3A32"/>
+            <circle cx="28.5" cy="29.5" r="1.5" fill="#4E3A32"/>
+            <path d="M22.2 31C23.1 32.1 24.9 32.1 25.8 31" stroke="#4E3A32" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="16.8" cy="31.3" rx="1.8" ry="1.1" fill="#FF9BB3"/>
+            <ellipse cx="31.2" cy="31.3" rx="1.8" ry="1.1" fill="#FF9BB3"/>
+          </g>
+        </svg>
+      `,
+
+      // 6a. Yoga Profile Icon: Cute smiling pastel lavender lotus flower with rosy cheeks
+      yoga_profile: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <!-- Side petals -->
+          <path d="M12 33C6 30 5 22 9 18C14 19 18 24 18 33H12Z" fill="#E9D5FF" stroke="#4E3A32" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M36 33C42 30 43 22 39 18C34 19 30 24 30 33H36Z" fill="#E9D5FF" stroke="#4E3A32" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Center petal -->
+          <path d="M24 9C31 15 34 23 32 34C29 36 19 36 16 34C14 23 17 15 24 9Z" fill="#DDD6FE" stroke="#4E3A32" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M21 15.5C22 14 23 13 24 12.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <!-- Cute smiling face -->
+          <circle cx="20.2" cy="25.5" r="1.7" fill="#4E3A32"/>
+          <circle cx="27.8" cy="25.5" r="1.7" fill="#4E3A32"/>
+          <path d="M22.2 28C23.1 29.2 24.9 29.2 25.8 28" stroke="#4E3A32" stroke-width="2.1" stroke-linecap="round"/>
+          <ellipse cx="17.8" cy="28" rx="1.9" ry="1.2" fill="#FF9BB3"/>
+          <ellipse cx="30.2" cy="28" rx="1.9" ry="1.2" fill="#FF9BB3"/>
+        </svg>
+      `,
+
+      // 6b. Yoga Morning Icon: Cute smiling pastel golden sun with rosy cheeks
+      yoga_morning: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <path d="M24 5V9M24 39V43M5 24H9M39 24H43M10.6 10.6L13.5 13.5M34.5 34.5L37.4 37.4M37.4 10.6L34.5 13.5M13.5 34.5L10.6 37.4" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="11.5" fill="#FDE68A" stroke="#4E3A32" stroke-width="2.8"/>
+          <path d="M18.5 17.5C19.8 16.2 21.5 15.6 23.2 15.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="23.5" r="1.6" fill="#4E3A32"/>
+          <circle cx="28" cy="23.5" r="1.6" fill="#4E3A32"/>
+          <path d="M22 26.2C23 27.4 25 27.4 26 26.2" stroke="#4E3A32" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="17.5" cy="26" rx="1.9" ry="1.2" fill="#FF9BB3"/>
+          <ellipse cx="30.5" cy="26" rx="1.9" ry="1.2" fill="#FF9BB3"/>
+        </svg>
+      `,
+
+      // 6c. Yoga Evening Icon: Cute smiling pastel lavender-yellow crescent moon with twinkling stars
+      yoga_evening: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <path d="M35 9L36 11.5L38.5 12.5L36 13.5L35 16L34 13.5L31.5 12.5L34 11.5L35 9Z" fill="#FDE68A" stroke="#4E3A32" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="38" cy="21" r="2" fill="#DDD6FE" stroke="#4E3A32" stroke-width="1.3"/>
+          <path d="M29.5 35.5C21.2 37.8 12.5 32.8 10.2 24.5C7.9 16.2 12.9 7.5 21.2 5.2C22.4 4.9 23.6 4.8 24.8 4.8C20.2 9.5 19.2 17.1 22.8 23.2C26.2 29 33 31.8 39.2 30.2C36.8 32.8 33.4 34.4 29.5 35.5Z" fill="#FEF08A" stroke="#4E3A32" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="16.5" cy="23.5" r="1.5" fill="#4E3A32"/>
+          <circle cx="22.5" cy="28" r="1.5" fill="#4E3A32"/>
+          <path d="M17.8 27.5C18.6 28.7 20 29.1 21 28.6" stroke="#4E3A32" stroke-width="1.9" stroke-linecap="round"/>
+          <ellipse cx="14.5" cy="26.2" rx="1.8" ry="1.1" fill="#FF9BB3"/>
+          <ellipse cx="24.5" cy="30.8" rx="1.8" ry="1.1" fill="#FF9BB3"/>
+        </svg>
+      `,
+
+      // 6d. Milk Delivery Profile Icon: Cute blushing pastel baby-blue milk carton with happy face
+      milk_profile: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <path d="M14 16L18 9H30L34 16H14Z" fill="#BAE6FD" stroke="#4E3A32" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="13" y="16" width="22" height="25" rx="4" fill="#FFFFFF" stroke="#4E3A32" stroke-width="2.8"/>
+          <rect x="13" y="22" width="22" height="10" fill="#E0F2FE" stroke="#4E3A32" stroke-width="2.2"/>
+          <circle cx="20" cy="26.5" r="1.5" fill="#4E3A32"/>
+          <circle cx="28" cy="26.5" r="1.5" fill="#4E3A32"/>
+          <path d="M22.2 28.5C23 29.6 25 29.6 25.8 28.5" stroke="#4E3A32" stroke-width="1.9" stroke-linecap="round"/>
+          <ellipse cx="17.4" cy="28.5" rx="1.8" ry="1.1" fill="#FF9BB3"/>
+          <ellipse cx="30.6" cy="28.5" rx="1.8" ry="1.1" fill="#FF9BB3"/>
+        </svg>
+      `,
+
+      // 6e. Milk Delivered Icon: Happy sparkling milk carton with mint checkmark heart
+      milk_yes: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <path d="M12 16L16 9H28L32 16H12Z" fill="#BAE6FD" stroke="#4E3A32" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="11" y="16" width="22" height="25" rx="4" fill="#FFFFFF" stroke="#4E3A32" stroke-width="2.8"/>
+          <rect x="11" y="22" width="22" height="10" fill="#E0F2FE" stroke="#4E3A32" stroke-width="2.2"/>
+          <path d="M17.2 26.8C17.8 25.6 19.2 25.6 19.8 26.8" stroke="#4E3A32" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24.2 26.8C24.8 25.6 26.2 25.6 26.8 26.8" stroke="#4E3A32" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="15.5" cy="28.8" rx="1.7" ry="1.1" fill="#FF9BB3"/>
+          <ellipse cx="28.5" cy="28.8" rx="1.7" ry="1.1" fill="#FF9BB3"/>
+          <!-- Mint check badge -->
+          <circle cx="35.5" cy="34.5" r="7.5" fill="#A7F3D0" stroke="#4E3A32" stroke-width="2.4"/>
+          <path d="M32.3 34.6L34.6 36.9L38.8 32.3" stroke="#4E3A32" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `,
+
+      // 6f. Milk Not Delivered Icon: Sleepy empty milk carton with soft red X puff
+      milk_no: `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <path d="M12 16L16 9H28L32 16H12Z" fill="#E5E7EB" stroke="#4E3A32" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="11" y="16" width="22" height="25" rx="4" fill="#FFFDF8" stroke="#4E3A32" stroke-width="2.8"/>
+          <path d="M16.8 27C17.4 28.2 19 28.2 19.6 27" stroke="#4E3A32" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24.4 27C25 28.2 26.6 28.2 27.2 27" stroke="#4E3A32" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20.5 31.5C21.5 30.5 22.5 30.5 23.5 31.5" stroke="#4E3A32" stroke-width="1.9" stroke-linecap="round"/>
+          <!-- Soft red X puff badge -->
+          <circle cx="35.5" cy="34.5" r="7.5" fill="#FECDD3" stroke="#4E3A32" stroke-width="2.4"/>
+          <path d="M32.8 31.8L38.2 37.2M38.2 31.8L32.8 37.2" stroke="#BE123C" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>
+      `
+    };
+
+    function kawaiiIcon(key, sizePx = 24, extraClass = '') {
+      const svg = KAWAII_SVGS[key];
+      if (!svg) return '';
+      return `<span class="inline-flex items-center justify-center shrink-0 ${extraClass}" style="width:${sizePx}px;height:${sizePx}px;">${svg}</span>`;
+    }
+
+    function getProfileIconHtml(profile, sizePx = 22) {
+      if (profile.type === 'gym') return kawaiiIcon('gym_profile', sizePx);
+      if (profile.type === 'yoga') return kawaiiIcon('yoga_profile', sizePx);
+      if (profile.type === 'billing' && profile.id === 'prof_milk') return kawaiiIcon('milk_profile', sizePx);
+      return `<span class="inline-flex items-center justify-center leading-none" style="font-size:${Math.round(sizePx * 0.82)}px;">${profile.emoji}</span>`;
+    }
+
+    const THEMES = {
+      mint: {
+        id: 'mint', name: 'Mint', swatch: '#A7F3D0',
+        pillBg: '#D8F5E3', pillText: '#047857',
+        tileBg: '#D8F5E3', tileBorder: '#6EE7B7', tileText: '#047857',
+        bar: '#34D399', softBg: '#ECFDF5', softBorder: '#A7F3D0'
+      },
+      lavender: {
+        id: 'lavender', name: 'Lavender', swatch: '#DDD6FE',
+        pillBg: '#EDE9FE', pillText: '#6D28D9',
+        tileBg: '#E9D5FF', tileBorder: '#C084FC', tileText: '#6B21A8',
+        partialBg: '#F5F3FF', partialBorder: '#DDD6FE',
+        bar: '#A855F7', softBg: '#F5F3FF', softBorder: '#DDD6FE'
+      },
+      sky: {
+        id: 'sky', name: 'Sky', swatch: '#BAE6FD',
+        pillBg: '#E0F2FE', pillText: '#0369A1',
+        tileBg: '#E0F2FE', tileBorder: '#7DD3FC', tileText: '#0369A1',
+        bar: '#38BDF8', softBg: '#F0F9FF', softBorder: '#BAE6FD'
+      },
+      blush: {
+        id: 'blush', name: 'Blush', swatch: '#FBCFE8',
+        pillBg: '#FCE7F3', pillText: '#BE185D',
+        tileBg: '#FCE7F3', tileBorder: '#F9A8D4', tileText: '#BE185D',
+        bar: '#F472B6', softBg: '#FDF2F8', softBorder: '#FBCFE8'
+      },
+      peach: {
+        id: 'peach', name: 'Peach', swatch: '#FED7AA',
+        pillBg: '#FFEDD5', pillText: '#C2410C',
+        tileBg: '#FFEDD5', tileBorder: '#FDBA74', tileText: '#C2410C',
+        bar: '#FB923C', softBg: '#FFF7ED', softBorder: '#FED7AA'
+      },
+      butter: {
+        id: 'butter', name: 'Butter', swatch: '#FDE68A',
+        pillBg: '#FEF3C7', pillText: '#B45309',
+        tileBg: '#FEF3C7', tileBorder: '#FCD34D', tileText: '#B45309',
+        bar: '#FBBF24', softBg: '#FFFBEB', softBorder: '#FDE68A'
+      }
+    };
+
+    // =========================================================================
+    // DATE & FORMAT HELPERS
+    // =========================================================================
+    function formatDateKey(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function getTodayParts() {
+      const now = new Date();
+      return {
+        year: now.getFullYear(),
+        month: now.getMonth(),
+        day: now.getDate(),
+        key: formatDateKey(now.getFullYear(), now.getMonth(), now.getDate())
+      };
+    }
+
+    function formatReadableDate(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const wd = dt.toLocaleDateString('en-US', { weekday: 'short' });
+      const mo = dt.toLocaleDateString('en-US', { month: 'short' });
+      const suffix = dateKey === getTodayParts().key ? ' (Today)' : '';
+      return `${wd}, ${d} ${mo} ${y}${suffix}`;
+    }
+
+    function formatMinutes(totalMins) {
+      const mins = Math.max(0, Math.round(Number(totalMins) || 0));
+      if (mins === 0) return '0m';
+      if (mins < 60) return `${mins}m`;
+      const h = Math.floor(mins / 60);
+      const rem = mins % 60;
+      return rem > 0 ? `${h}h ${rem}m` : `${h}h`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // STATE MANAGEMENT & DEFAULT SEED DATA
+    // =========================================================================
+    function createInitialState() {
+      const today = getTodayParts();
+      // Pre-populate a few tasteful sample entries for the current month on first-ever load
+      // so the user immediately sees the new Went, Missed & Trainer Absent kawaii icons!
+      const gymSeed = {};
+      const yogaSeed = {};
+      const milkSeed = {};
+
+      const d1 = Math.max(1, today.day - 4);
+      const d2 = Math.max(1, today.day - 3);
+      const d3 = Math.max(1, today.day - 2);
+      const d4 = Math.max(1, today.day - 1);
+
+      gymSeed[formatDateKey(today.year, today.month, d1)] = { status: 'yes' };
+      if (d2 !== d1) gymSeed[formatDateKey(today.year, today.month, d2)] = { status: 'no' };
+      if (d3 !== d2) gymSeed[formatDateKey(today.year, today.month, d3)] = { status: 'third', note: 'Coach on leave' };
+      if (d4 !== d3) gymSeed[formatDateKey(today.year, today.month, d4)] = { status: 'yes' };
+      gymSeed[today.key] = { status: 'yes', note: 'Great leg day!' };
+
+      yogaSeed[formatDateKey(today.year, today.month, d4)] = { s1Done: true, s1Mins: 30, s2Done: true, s2Mins: 20 };
+      yogaSeed[today.key] = { s1Done: true, s1Mins: 30, s2Done: false, s2Mins: 0 };
+
+      milkSeed[formatDateKey(today.year, today.month, d4)] = { status: 'yes' };
+      milkSeed[today.key] = { status: 'yes' };
+
+      return {
+        activeProfileId: 'prof_gym',
+        activeTab: 'calendar', // 'calendar' | 'today' | 'insights'
+        quickTapMode: true,
+        viewYear: today.year,
+        viewMonth: today.month,
+        selectedDateKey: today.key,
+        profiles: [
+          {
+            id: 'prof_gym',
+            name: 'Gym',
+            emoji: '🏋️',
+            type: 'gym',
+            theme: 'mint',
+            yesLabel: 'Went',
+            noLabel: 'Missed',
+            thirdLabel: 'Trainer Absent',
+            dailyRate: 0
+          },
+          {
+            id: 'prof_yoga',
+            name: 'Yoga',
+            emoji: '🧘',
+            type: 'yoga',
+            theme: 'lavender',
+            yesLabel: 'Done',
+            noLabel: 'Missed',
+            thirdLabel: '',
+            dailyRate: 0
+          },
+          {
+            id: 'prof_milk',
+            name: 'Milk Delivery',
+            emoji: '🥛',
+            type: 'billing',
+            theme: 'sky',
+            yesLabel: 'Delivered',
+            noLabel: 'Not Delivered',
+            thirdLabel: '',
+            dailyRate: 70
+          }
+        ],
+        records: {
+          prof_gym: gymSeed,
+          prof_yoga: yogaSeed,
+          prof_milk: milkSeed
+        }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        let migrated = false;
+        if (!raw) {
+          for (const key of LEGACY_KEYS) {
+            const legacy = localStorage.getItem(key);
+            if (legacy) {
+              raw = legacy;
+              migrated = true;
+              break;
+            }
+          }
+        }
+        if (!raw) {
+          const seeded = createInitialState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+          return seeded;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed.profiles || !parsed.profiles.length) return createInitialState();
+        const today = getTodayParts();
+        const loaded = {
+          activeProfileId: parsed.activeProfileId || parsed.profiles[0].id,
+          activeTab: parsed.activeTab || 'calendar',
+          quickTapMode: typeof parsed.quickTapMode === 'boolean' ? parsed.quickTapMode : true,
+          viewYear: typeof parsed.viewYear === 'number' ? parsed.viewYear : today.year,
+          viewMonth: typeof parsed.viewMonth === 'number' ? parsed.viewMonth : today.month,
+          selectedDateKey: parsed.selectedDateKey || today.key,
+          profiles: parsed.profiles,
+          records: parsed.records || {}
+        };
+        if (migrated) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded));
+        }
+        return loaded;
+      } catch (err) {
+        console.error('Load state failed:', err);
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Save state failed:', err);
+      }
+    }
+
+    function getActiveProfile() {
+      return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+    }
+
+    function getEntry(profileId, dateKey) {
+      if (!state.records[profileId]) return {};
+      return state.records[profileId][dateKey] || {};
+    }
+
+    function updateEntry(profileId, dateKey, patch) {
+      if (!state.records[profileId]) state.records[profileId] = {};
+      const current = state.records[profileId][dateKey] || {};
+      const next = { ...current, ...patch };
+
+      // Clean up empty entry
+      const hasStatus = Boolean(next.status);
+      const hasNote = Boolean(next.note && next.note.trim());
+      const hasS1 = Boolean(next.s1Done);
+      const hasS2 = Boolean(next.s2Done);
+
+      if (!hasStatus && !hasNote && !hasS1 && !hasS2) {
+        delete state.records[profileId][dateKey];
+      } else {
+        state.records[profileId][dateKey] = next;
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // SPARKLES, ZZZ BUBBLES & TOAST
+    // =========================================================================
+    function triggerSparkles(originEl, emoji) {
+      try {
+        const rect = originEl
+          ? originEl.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const symbols = ['✨', '⭐', '💖', '🌟', emoji || '💫'];
+
+        for (let i = 0; i < 9; i++) {
+          const el = document.createElement('span');
+          el.className = 'sparkle-particle';
+          el.textContent = symbols[i % symbols.length];
+          const angle = (Math.PI * 2 * i) / 9 + (Math.random() * 0.4 - 0.2);
+          const dist = 28 + Math.random() * 36;
+          el.style.left = `${cx}px`;
+          el.style.top = `${cy}px`;
+          el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 12}px`);
+          el.style.setProperty('--rot', `${Math.floor(Math.random() * 140 - 70)}deg`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 750);
+        }
+      } catch (e) {}
+    }
+
+    function triggerZzzBubbles(originEl) {
+      try {
+        const rect = originEl
+          ? originEl.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const letters = ['z', 'Z', 'z', '💤'];
+
+        letters.forEach((ch, i) => {
+          setTimeout(() => {
+            const el = document.createElement('span');
+            el.className = 'zzz-bubble';
+            el.textContent = ch;
+            el.style.fontSize = `${12 + i * 2}px`;
+            el.style.left = `${cx + (i - 1) * 6}px`;
+            el.style.top = `${cy - 6}px`;
+            el.style.setProperty('--tx', `${10 + i * 10}px`);
+            el.style.setProperty('--ty', `${-30 - i * 14}px`);
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 980);
+          }, i * 110);
+        });
+      } catch (e) {}
+    }
+
+    let lastAnimatedDateKey = null;
+    let lastAnimClass = '';
+    function setTileAnimation(dateKey, animClass) {
+      lastAnimatedDateKey = dateKey;
+      lastAnimClass = animClass;
+      setTimeout(() => {
+        lastAnimatedDateKey = null;
+        lastAnimClass = '';
+      }, 750);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', '-translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100', 'translate-y-0');
+        t.classList.add('opacity-0', '-translate-y-2');
+      }, 2100);
+    }
+
+    // =========================================================================
+    // STATS & STREAK CALCULATIONS
+    // =========================================================================
+    function computeProfileStats(profile, year, month) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      if (profile.type === 'yoga') {
+        let totalSessions = 0;
+        let morningSessions = 0;
+        let eveningSessions = 0;
+        let fullDays = 0;
+        let partialDays = 0;
+        let totalMinutes = 0;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const e = getEntry(profile.id, formatDateKey(year, month, d));
+          if (e.s1Done) { morningSessions++; totalMinutes += Number(e.s1Mins) || 0; }
+          if (e.s2Done) { eveningSessions++; totalMinutes += Number(e.s2Mins) || 0; }
+          const c = (e.s1Done ? 1 : 0) + (e.s2Done ? 1 : 0);
+          totalSessions += c;
+          if (c === 2) fullDays++;
+          else if (c === 1) partialDays++;
+        }
+
+        const avgMins = totalSessions > 0 ? Math.round(totalMinutes / totalSessions) : 0;
+
+        // Yoga Streak: consecutive days with at least 1 session
+        let streak = 0;
+        const cur = new Date();
+        const tk = formatDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate());
+        const te = getEntry(profile.id, tk);
+        if (!te.s1Done && !te.s2Done) cur.setDate(cur.getDate() - 1);
+        for (let guard = 0; guard < 3650; guard++) {
+          const k = formatDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate());
+          const e = getEntry(profile.id, k);
+          if (e.s1Done || e.s2Done) {
+            streak++;
+            cur.setDate(cur.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+
+        return { totalSessions, morningSessions, eveningSessions, fullDays, partialDays, totalMinutes, avgMins, streak, daysInMonth };
+      }
+
+      // Gym, Standard, or Billing
+      let yesCount = 0;
+      let noCount = 0;
+      let thirdCount = 0;
+      let bestStreak = 0;
+      let runningStreak = 0;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const e = getEntry(profile.id, formatDateKey(year, month, d));
+        if (e.status === 'yes') {
+          yesCount++;
+          runningStreak++;
+          if (runningStreak > bestStreak) bestStreak = runningStreak;
+        } else if (e.status === 'no') {
+          noCount++;
+          runningStreak = 0;
+        } else if (e.status === 'third') {
+          thirdCount++;
+          // Trainer Absent keeps streak safe!
+        } else {
+          runningStreak = 0;
+        }
+      }
+
+      const denom = yesCount + noCount;
+      const attendancePct = denom > 0 ? Math.round((yesCount / denom) * 100) : 0;
+
+      // Streak: consecutive 'yes' days; for Gym, 'third' (Trainer Absent) does NOT break streak
+      let streak = 0;
+      const cur = new Date();
+      const tk = formatDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate());
+      const te = getEntry(profile.id, tk);
+      if (te.status !== 'yes' && !(profile.type === 'gym' && te.status === 'third')) {
+        cur.setDate(cur.getDate() - 1);
+      }
+      for (let guard = 0; guard < 3650; guard++) {
+        const k = formatDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate());
+        const e = getEntry(profile.id, k);
+        if (e.status === 'yes') {
+          streak++;
+          cur.setDate(cur.getDate() - 1);
+        } else if (profile.type === 'gym' && e.status === 'third') {
+          cur.setDate(cur.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      if (streak > bestStreak) bestStreak = streak;
+
+      return { yesCount, noCount, thirdCount, attendancePct, streak, bestStreak, daysInMonth };
+    }
+
+    // =========================================================================
+    // RENDERING: MASTER & TABS
+    // =========================================================================
+    function renderAll() {
+      renderNavTabs();
+      if (state.activeTab === 'calendar') {
+        renderProfilePills();
+        renderCalendar();
+        renderSelectedDayPanel();
+      } else if (state.activeTab === 'today') {
+        renderTodayDashboard();
+      } else {
+        renderInsightsView();
+      }
+    }
+
+    function renderNavTabs() {
+      const views = {
+        calendar: document.getElementById('view-calendar'),
+        today: document.getElementById('view-today'),
+        insights: document.getElementById('view-insights')
+      };
+      const tabs = {
+        calendar: document.getElementById('tab-calendar'),
+        today: document.getElementById('tab-today'),
+        insights: document.getElementById('tab-insights')
+      };
+
+      Object.keys(views).forEach(key => {
+        if (state.activeTab === key) {
+          views[key].classList.remove('hidden');
+          tabs[key].className = 'bounce-tap flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl min-h-[48px] bg-creamSoft text-ink';
+        } else {
+          views[key].classList.add('hidden');
+          tabs[key].className = 'bounce-tap flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl min-h-[48px] text-inkLight';
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDERING: CALENDAR VIEW
+    // =========================================================================
+    function renderProfilePills() {
+      const container = document.getElementById('profile-pills');
+      container.innerHTML = '';
+
+      state.profiles.forEach(profile => {
+        const theme = THEMES[profile.theme] || THEMES.mint;
+        const isActive = profile.id === state.activeProfileId;
+
+        const btn = document.createElement('button');
+        btn.className = 'bounce-tap shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-extrabold transition-all border min-h-[40px]';
+        if (isActive) {
+          btn.style.backgroundColor = theme.pillBg;
+          btn.style.color = theme.pillText;
+          btn.style.borderColor = theme.tileBorder;
+          btn.style.boxShadow = '0 4px 12px -2px rgba(139, 115, 100, 0.14)';
+        } else {
+          btn.style.backgroundColor = '#FFFFFF';
+          btn.style.color = '#8B7F7F';
+          btn.style.borderColor = '#EFE5D8';
+        }
+
+        btn.innerHTML = `${getProfileIconHtml(profile, 20)}<span>${escapeHtml(profile.name)}</span>`;
+        btn.addEventListener('click', () => {
+          state.activeProfileId = profile.id;
+          saveState();
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.className = 'bounce-tap shrink-0 flex items-center gap-1 px-3.5 py-2.5 rounded-full text-xs font-extrabold bg-creamDark/70 text-ink hover:bg-creamDark min-h-[40px]';
+      addBtn.textContent = '+ New';
+      addBtn.addEventListener('click', () => openProfileModal(null));
+      container.appendChild(addBtn);
+    }
+
+    function renderCalendar() {
+      const profile = getActiveProfile();
+      const theme = THEMES[profile.theme] || THEMES.mint;
+      const today = getTodayParts();
+
+      document.getElementById('current-month-label').textContent = `${MONTH_NAMES[state.viewMonth]} ${state.viewYear}`;
+
+      // Mode hint & Quick Tap button
+      const hintEl = document.getElementById('calendar-mode-hint');
+      const qtDot = document.getElementById('quicktap-dot');
+      const qtText = document.getElementById('quicktap-text');
+
+      if (state.quickTapMode) {
+        qtDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        qtText.textContent = 'Quick Tap: On';
+        if (profile.type === 'yoga') {
+          hintEl.textContent = 'Tap: 🌅30m → 🌙+30m → Clear';
+        } else if (profile.type === 'gym') {
+          hintEl.textContent = 'Tap: Went → Missed → Absent';
+        } else {
+          hintEl.textContent = 'Tap day to cycle status';
+        }
+      } else {
+        qtDot.className = 'w-2 h-2 rounded-full bg-stone-300';
+        qtText.textContent = 'Quick Tap: Off';
+        hintEl.textContent = 'Tap a day to edit below';
+      }
+
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      const firstDayOfWeek = new Date(state.viewYear, state.viewMonth, 1).getDay();
+      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'aspect-square';
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateKey = formatDateKey(state.viewYear, state.viewMonth, day);
+        const entry = getEntry(profile.id, dateKey);
+        const isToday = dateKey === today.key;
+        const isSelected = dateKey === state.selectedDateKey;
+
+        const tile = document.createElement('button');
+        tile.className = 'bounce-tap relative aspect-square rounded-2xl flex flex-col items-center justify-center transition-all select-none border-2 p-0.5';
+
+        let innerBadge = '';
+
+        if (profile.type === 'yoga') {
+          const s1 = Boolean(entry.s1Done);
+          const s2 = Boolean(entry.s2Done);
+          const count = (s1 ? 1 : 0) + (s2 ? 1 : 0);
+          const totalMins = (s1 ? Number(entry.s1Mins) || 0 : 0) + (s2 ? Number(entry.s2Mins) || 0 : 0);
+
+          if (count === 2) {
+            tile.style.backgroundColor = theme.tileBg;
+            tile.style.borderColor = isSelected ? '#3A3232' : theme.tileBorder;
+            tile.style.color = theme.tileText;
+          } else if (count === 1) {
+            tile.style.backgroundColor = theme.partialBg || '#F5F3FF';
+            tile.style.borderColor = isSelected ? '#3A3232' : (theme.partialBorder || '#DDD6FE');
+            tile.style.color = theme.tileText;
+          } else {
+            tile.style.backgroundColor = '#FFFDF8';
+            tile.style.borderColor = isSelected ? '#3A3232' : '#F2E9DF';
+            tile.style.color = '#3A3232';
+          }
+
+          // Two mini indicator dots + total duration
+          const dot1 = `<span class="w-1.5 h-1.5 rounded-full ${s1 ? 'bg-purple-500' : 'bg-stone-200'}"></span>`;
+          const dot2 = `<span class="w-1.5 h-1.5 rounded-full ${s2 ? 'bg-indigo-500' : 'bg-stone-200'}"></span>`;
+          const durLabel = totalMins > 0
+            ? `<span class="text-[8px] font-black leading-none mt-0.5 tracking-tighter">${formatMinutes(totalMins)}</span>`
+            : '';
+
+          innerBadge = `
+            <div class="flex items-center gap-0.5 mt-0.5">${dot1}${dot2}</div>
+            ${durLabel}
+          `;
+        } else {
+          // Gym, Standard, Billing
+          const animCls = (dateKey === lastAnimatedDateKey && lastAnimClass) ? lastAnimClass : '';
+          if (entry.status === 'yes') {
+            tile.style.backgroundColor = profile.type === 'gym' ? '#D8F5E3' : theme.tileBg;
+            tile.style.borderColor = isSelected ? '#4E3A32' : theme.tileBorder;
+            tile.style.color = theme.tileText;
+            if (profile.type === 'gym') {
+              innerBadge = kawaiiIcon('gym_went', 24, `mt-0.5 ${animCls}`);
+            } else if (profile.type === 'billing' && profile.id === 'prof_milk') {
+              innerBadge = kawaiiIcon('milk_yes', 23, `mt-0.5 ${animCls}`);
+            } else {
+              innerBadge = `<span class="text-[12px] leading-none mt-0.5 ${animCls}">${profile.emoji}</span>`;
+            }
+          } else if (entry.status === 'no') {
+            tile.style.backgroundColor = profile.type === 'gym' ? '#FFE0DC' : '#FFE4E6';
+            tile.style.borderColor = isSelected ? '#4E3A32' : '#FDA4AF';
+            tile.style.color = '#BE123C';
+            if (profile.type === 'gym') {
+              innerBadge = kawaiiIcon('gym_missed', 23, `mt-0.5 ${animCls}`);
+            } else if (profile.type === 'billing' && profile.id === 'prof_milk') {
+              innerBadge = kawaiiIcon('milk_no', 23, `mt-0.5 ${animCls}`);
+            } else {
+              innerBadge = `<span class="text-[10px] font-black leading-none mt-0.5 text-rose-500 ${animCls}">✕</span>`;
+            }
+          } else if (entry.status === 'third') {
+            tile.style.backgroundColor = '#FFF0C2';
+            tile.style.borderColor = isSelected ? '#4E3A32' : '#FCD34D';
+            tile.style.color = '#B45309';
+            innerBadge = kawaiiIcon('gym_absent', 24, `mt-0.5 ${animCls}`);
+          } else {
+            tile.style.backgroundColor = '#FFFBF5';
+            tile.style.borderColor = isSelected ? '#4E3A32' : '#F2E9DF';
+            tile.style.color = '#4E3A32';
+            if (isToday) {
+              innerBadge = `<span class="text-[7px] font-extrabold uppercase text-amber-500 leading-none mt-0.5">today</span>`;
+            }
+          }
+        }
+
+        if (isToday && !isSelected) {
+          tile.style.boxShadow = `0 0 0 2px #FFFDF8, 0 0 0 3.5px ${theme.bar}`;
+        }
+
+        const noteDot = entry.note && entry.note.trim()
+          ? `<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-400"></span>`
+          : '';
+
+        tile.innerHTML = `
+          ${noteDot}
+          <span class="text-[11px] font-extrabold leading-none">${day}</span>
+          ${innerBadge}
+        `;
+
+        tile.addEventListener('click', (e) => {
+          state.selectedDateKey = dateKey;
+
+          if (state.quickTapMode) {
+            if (profile.type === 'yoga') {
+              // 1st tap: Morning 30m -> 2nd tap: Evening 30m -> 3rd tap: Clear
+              if (!entry.s1Done && !entry.s2Done) {
+                updateEntry(profile.id, dateKey, { s1Done: true, s1Mins: entry.s1Mins || 30 });
+                triggerSparkles(e.currentTarget, '🌅');
+              } else if (entry.s1Done && !entry.s2Done) {
+                updateEntry(profile.id, dateKey, { s2Done: true, s2Mins: entry.s2Mins || 30 });
+                triggerSparkles(e.currentTarget, '🧘');
+              } else {
+                updateEntry(profile.id, dateKey, { s1Done: false, s1Mins: 0, s2Done: false, s2Mins: 0 });
+              }
+            } else if (profile.type === 'gym') {
+              // Empty -> Went -> Missed -> Trainer Absent -> Empty
+              let next = 'yes';
+              if (entry.status === 'yes') next = 'no';
+              else if (entry.status === 'no') next = 'third';
+              else if (entry.status === 'third') next = null;
+              updateEntry(profile.id, dateKey, { status: next });
+              if (next === 'yes') { setTileAnimation(dateKey, 'anim-jelly'); triggerSparkles(e.currentTarget, '💪'); }
+              else if (next === 'third') { setTileAnimation(dateKey, 'anim-sway'); triggerZzzBubbles(e.currentTarget); }
+              else if (next === 'no') { setTileAnimation(dateKey, 'anim-squish'); }
+            } else {
+              // Empty -> Yes -> No -> Empty
+              let next = 'yes';
+              if (entry.status === 'yes') next = 'no';
+              else if (entry.status === 'no') next = null;
+              updateEntry(profile.id, dateKey, { status: next });
+              if (next === 'yes') { setTileAnimation(dateKey, 'anim-jelly'); triggerSparkles(e.currentTarget, profile.emoji); }
+            }
+          } else {
+            saveState();
+          }
+
+          renderAll();
+        });
+
+        grid.appendChild(tile);
+      }
+
+      // Render Compact Cute Legend Strip under the calendar
+      const legendEl = document.getElementById('calendar-legend');
+      if (profile.type === 'gym') {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1">${kawaiiIcon('gym_went', 18)}<span>${escapeHtml(profile.yesLabel || 'Went')}</span></span>
+          <span class="inline-flex items-center gap-1">${kawaiiIcon('gym_missed', 18)}<span>${escapeHtml(profile.noLabel || 'Missed')}</span></span>
+          <span class="inline-flex items-center gap-1">${kawaiiIcon('gym_absent', 18)}<span>${escapeHtml(profile.thirdLabel || 'Trainer Absent')}</span></span>
+        `;
+      } else if (profile.type === 'yoga') {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1">${kawaiiIcon('yoga_morning', 16)}<span>Morning</span></span>
+          <span class="inline-flex items-center gap-1">${kawaiiIcon('yoga_evening', 16)}<span>Evening</span></span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-300 inline-block"></span><span>2/2 Full Day</span></span>
+        `;
+      } else if (profile.type === 'billing' && profile.id === 'prof_milk') {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1">${kawaiiIcon('milk_yes', 18)}<span>${escapeHtml(profile.yesLabel || 'Delivered')}</span></span>
+          <span class="inline-flex items-center gap-1">${kawaiiIcon('milk_no', 18)}<span>${escapeHtml(profile.noLabel || 'Not Delivered')}</span></span>
+        `;
+      } else {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1"><span>${profile.emoji}</span><span>${escapeHtml(profile.yesLabel || 'Yes')}</span></span>
+          <span class="inline-flex items-center gap-1"><span class="text-rose-500">✕</span><span>${escapeHtml(profile.noLabel || 'No')}</span></span>
+        `;
+      }
+    }
+
+    function renderSelectedDayPanel() {
+      const profile = getActiveProfile();
+      const theme = THEMES[profile.theme] || THEMES.mint;
+      const entry = getEntry(profile.id, state.selectedDateKey);
+
+      document.getElementById('selected-date-title').textContent = formatReadableDate(state.selectedDateKey);
+
+      const badge = document.getElementById('selected-status-badge');
+      const controls = document.getElementById('selected-day-controls');
+      controls.innerHTML = '';
+
+      if (profile.type === 'yoga') {
+        const s1 = Boolean(entry.s1Done);
+        const s2 = Boolean(entry.s2Done);
+        const s1Mins = Number(entry.s1Mins) || 0;
+        const s2Mins = Number(entry.s2Mins) || 0;
+        const total = (s1 ? s1Mins : 0) + (s2 ? s2Mins : 0);
+        const count = (s1 ? 1 : 0) + (s2 ? 1 : 0);
+
+        if (count === 2) {
+          badge.textContent = `2/2 · ${formatMinutes(total)}`;
+          badge.style.backgroundColor = theme.pillBg;
+          badge.style.color = theme.pillText;
+        } else if (count === 1) {
+          badge.textContent = `1/2 · ${formatMinutes(total)}`;
+          badge.style.backgroundColor = theme.partialBg || '#F5F3FF';
+          badge.style.color = theme.pillText;
+        } else {
+          badge.textContent = '0/2 Sessions';
+          badge.style.backgroundColor = '#FAF4EB';
+          badge.style.color = '#8B7F7F';
+        }
+
+        controls.appendChild(buildYogaSessionCard(profile, state.selectedDateKey, 1, 'Session 1 (Morning 🌅)', s1, s1Mins, theme));
+        controls.appendChild(buildYogaSessionCard(profile, state.selectedDateKey, 2, 'Session 2 (Evening 🌙)', s2, s2Mins, theme));
+
+        // Clear Day button
+        const clearDayBtn = document.createElement('button');
+        clearDayBtn.className = 'bounce-tap w-full mt-2.5 py-2.5 rounded-2xl bg-creamSoft text-inkLight text-xs font-extrabold border border-creamDark/70 flex items-center justify-center gap-1.5';
+        clearDayBtn.innerHTML = `${kawaiiIcon('clear', 20)}<span>Clear Day</span>`;
+        clearDayBtn.addEventListener('click', () => {
+          updateEntry(profile.id, state.selectedDateKey, { s1Done: false, s1Mins: 0, s2Done: false, s2Mins: 0 });
+          renderAll();
+          showToast('Day cleared ✨');
+        });
+        controls.appendChild(clearDayBtn);
+
+      } else if (profile.type === 'gym') {
+        // Gym Badge
+        if (entry.status === 'yes') {
+          badge.innerHTML = `<span class="inline-flex items-center gap-1">${kawaiiIcon('gym_went', 16)}<span>${escapeHtml(profile.yesLabel || 'Went')}</span></span>`;
+          badge.style.backgroundColor = '#D8F5E3';
+          badge.style.color = '#047857';
+        } else if (entry.status === 'no') {
+          badge.innerHTML = `<span class="inline-flex items-center gap-1">${kawaiiIcon('gym_missed', 16)}<span>${escapeHtml(profile.noLabel || 'Missed')}</span></span>`;
+          badge.style.backgroundColor = '#FFE0DC';
+          badge.style.color = '#BE123C';
+        } else if (entry.status === 'third') {
+          badge.innerHTML = `<span class="inline-flex items-center gap-1">${kawaiiIcon('gym_absent', 16)}<span>${escapeHtml(profile.thirdLabel || 'Trainer Absent')}</span></span>`;
+          badge.style.backgroundColor = '#FFF0C2';
+          badge.style.color = '#B45309';
+        } else {
+          badge.textContent = 'Unmarked';
+          badge.style.backgroundColor = '#FAF3E8';
+          badge.style.color = '#8E7970';
+        }
+
+        // 4 Options Grid: Went, Missed, Trainer Absent, Clear with 30px Kawaii SVGs
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-2';
+
+        const makeBtn = (iconKey, label, active, activeStyles, onClick) => {
+          const b = document.createElement('button');
+          b.className = 'bounce-tap min-h-[54px] px-3 py-2 rounded-2xl font-extrabold text-xs flex items-center justify-center gap-2 border-2 transition-all';
+          if (active) {
+            b.style.backgroundColor = activeStyles.bg;
+            b.style.borderColor = activeStyles.border;
+            b.style.color = activeStyles.text;
+          } else {
+            b.style.backgroundColor = '#FFFBF5';
+            b.style.borderColor = '#EFE4D6';
+            b.style.color = '#4E3A32';
+          }
+          b.innerHTML = `${kawaiiIcon(iconKey, 30)}<span class="truncate">${escapeHtml(label)}</span>`;
+          b.addEventListener('click', onClick);
+          return b;
+        };
+
+        grid.appendChild(makeBtn('gym_went', profile.yesLabel || 'Went', entry.status === 'yes',
+          { bg: '#D8F5E3', border: '#6EE7B7', text: '#047857' },
+          (e) => {
+            updateEntry(profile.id, state.selectedDateKey, { status: 'yes' });
+            setTileAnimation(state.selectedDateKey, 'anim-jelly');
+            triggerSparkles(e.currentTarget, '💖');
+            renderAll();
+          }
+        ));
+
+        grid.appendChild(makeBtn('gym_missed', profile.noLabel || 'Missed', entry.status === 'no',
+          { bg: '#FFE0DC', border: '#FDA4AF', text: '#BE123C' },
+          () => {
+            updateEntry(profile.id, state.selectedDateKey, { status: 'no' });
+            setTileAnimation(state.selectedDateKey, 'anim-squish');
+            renderAll();
+          }
+        ));
+
+        grid.appendChild(makeBtn('gym_absent', profile.thirdLabel || 'Trainer Absent', entry.status === 'third',
+          { bg: '#FFF0C2', border: '#FCD34D', text: '#B45309' },
+          (e) => {
+            updateEntry(profile.id, state.selectedDateKey, { status: 'third' });
+            setTileAnimation(state.selectedDateKey, 'anim-sway');
+            triggerZzzBubbles(e.currentTarget);
+            renderAll();
+          }
+        ));
+
+        grid.appendChild(makeBtn('clear', 'Clear', false, {},
+          () => {
+            updateEntry(profile.id, state.selectedDateKey, { status: null });
+            renderAll();
+            showToast('Cleared ✨');
+          }
+        ));
+
+        controls.appendChild(grid);
+
+      } else {
+        // Standard or Billing (3 Options: Yes, No, Clear)
+        const isMilk = profile.type === 'billing' && profile.id === 'prof_milk';
+        if (entry.status === 'yes') {
+          badge.innerHTML = isMilk
+            ? `<span class="inline-flex items-center gap-1">${kawaiiIcon('milk_yes', 16)}<span>${escapeHtml(profile.yesLabel || 'Delivered')}</span></span>`
+            : `${profile.emoji} ${escapeHtml(profile.yesLabel || 'Yes')}`;
+          badge.style.backgroundColor = theme.pillBg;
+          badge.style.color = theme.pillText;
+        } else if (entry.status === 'no') {
+          badge.innerHTML = isMilk
+            ? `<span class="inline-flex items-center gap-1">${kawaiiIcon('milk_no', 16)}<span>${escapeHtml(profile.noLabel || 'Not Delivered')}</span></span>`
+            : `✕ ${escapeHtml(profile.noLabel || 'No')}`;
+          badge.style.backgroundColor = '#FFE4E6';
+          badge.style.color = '#BE123C';
+        } else {
+          badge.textContent = 'Unmarked';
+          badge.style.backgroundColor = '#FAF3E8';
+          badge.style.color = '#8E7970';
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-3 gap-2';
+
+        const mk = (iconHtml, label, active, st, fn) => {
+          const b = document.createElement('button');
+          b.className = 'bounce-tap min-h-[58px] py-2 px-1.5 rounded-2xl font-extrabold text-xs flex flex-col items-center justify-center gap-1 border-2 transition-all';
+          b.style.backgroundColor = active ? st.bg : '#FFFBF5';
+          b.style.borderColor = active ? st.border : '#EFE4D6';
+          b.style.color = active ? st.text : '#4E3A32';
+          b.innerHTML = `${iconHtml}<span class="truncate max-w-full text-[11px]">${escapeHtml(label)}</span>`;
+          b.addEventListener('click', fn);
+          return b;
+        };
+
+        grid.appendChild(mk(
+          isMilk ? kawaiiIcon('milk_yes', 26) : `<span class="text-base leading-none">${profile.emoji}</span>`,
+          profile.yesLabel || 'Yes', entry.status === 'yes',
+          { bg: theme.tileBg, border: theme.tileBorder, text: theme.tileText },
+          (e) => { updateEntry(profile.id, state.selectedDateKey, { status: 'yes' }); triggerSparkles(e.currentTarget, profile.emoji); renderAll(); }
+        ));
+        grid.appendChild(mk(
+          isMilk ? kawaiiIcon('milk_no', 26) : `<span class="text-base leading-none">✖️</span>`,
+          profile.noLabel || 'No', entry.status === 'no',
+          { bg: '#FFE4E6', border: '#FDA4AF', text: '#BE123C' },
+          () => { updateEntry(profile.id, state.selectedDateKey, { status: 'no' }); renderAll(); }
+        ));
+        grid.appendChild(mk(
+          kawaiiIcon('clear', 26),
+          'Clear', false, {},
+          () => { updateEntry(profile.id, state.selectedDateKey, { status: null }); renderAll(); showToast('Cleared ✨'); }
+        ));
+
+        controls.appendChild(grid);
+      }
+
+      // Sync Note Input
+      const noteInput = document.getElementById('day-note-input');
+      noteInput.value = entry.note || '';
+    }
+
+    function buildYogaSessionCard(profile, dateKey, sessionNum, title, isDone, mins, theme) {
+      const doneKey = sessionNum === 1 ? 's1Done' : 's2Done';
+      const minsKey = sessionNum === 1 ? 's1Mins' : 's2Mins';
+      const sessionIcon = sessionNum === 1 ? kawaiiIcon('yoga_morning', 20) : kawaiiIcon('yoga_evening', 20);
+      const cleanTitle = title.replace(' 🌅', '').replace(' 🌙', '');
+
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl p-3 border mb-2.5 transition-all';
+      card.style.backgroundColor = isDone ? (theme.softBg || '#F5F3FF') : '#FFFBF5';
+      card.style.borderColor = isDone ? (theme.tileBorder || '#C084FC') : '#EFE4D6';
+
+      // Top row: Session Title + Done Toggle + Clear Session
+      const top = document.createElement('div');
+      top.className = 'flex items-center justify-between gap-2 mb-2';
+      top.innerHTML = `
+        <span class="text-xs font-extrabold text-ink inline-flex items-center gap-1.5">${sessionIcon}<span>${cleanTitle}</span></span>
+        <div class="flex items-center gap-1.5">
+          ${isDone ? `<button type="button" class="sess-clear bounce-tap px-2 py-1 rounded-xl bg-white/80 text-[10px] font-extrabold text-inkLight border border-creamDark">Clear</button>` : ''}
+          <button type="button" class="sess-toggle bounce-tap px-3 py-1.5 rounded-xl text-[11px] font-extrabold border transition-all min-h-[34px]"
+            style="${isDone
+              ? `background:${theme.tileBg};border-color:${theme.tileBorder};color:${theme.tileText};`
+              : 'background:#FFFFFF;border-color:#EFE5D8;color:#8B7F7F;'}">
+            ${isDone ? `✓ ${mins > 0 ? formatMinutes(mins) : 'Done'}` : 'Mark Done'}
+          </button>
+        </div>
+      `;
+
+      top.querySelector('.sess-toggle').addEventListener('click', (e) => {
+        if (isDone) {
+          updateEntry(profile.id, dateKey, { [doneKey]: false, [minsKey]: 0 });
+        } else {
+          updateEntry(profile.id, dateKey, { [doneKey]: true, [minsKey]: mins || 30 });
+          triggerSparkles(e.currentTarget, sessionNum === 1 ? '🌅' : '🌙');
+        }
+        renderAll();
+      });
+
+      const clearBtn = top.querySelector('.sess-clear');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          updateEntry(profile.id, dateKey, { [doneKey]: false, [minsKey]: 0 });
+          renderAll();
+        });
+      }
+
+      card.appendChild(top);
+
+      // Duration Chips + Custom Minute Input
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-1.5 flex-wrap';
+
+      DURATION_CHIPS.forEach(val => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        const active = isDone && mins === val;
+        chip.className = 'bounce-tap px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition-all';
+        chip.style.backgroundColor = active ? theme.bar : '#FFFFFF';
+        chip.style.borderColor = active ? theme.bar : '#EFE5D8';
+        chip.style.color = active ? '#FFFFFF' : '#3A3232';
+        chip.textContent = `${val}m`;
+        chip.addEventListener('click', (e) => {
+          updateEntry(profile.id, dateKey, { [doneKey]: true, [minsKey]: val });
+          if (!isDone) triggerSparkles(e.currentTarget, '🧘');
+          renderAll();
+        });
+        row.appendChild(chip);
+      });
+
+      // Custom minute input
+      const customWrap = document.createElement('div');
+      customWrap.className = 'flex items-center bg-white border border-creamDark rounded-xl px-2 py-1 ml-auto';
+      customWrap.innerHTML = `
+        <input type="number" min="1" max="300" placeholder="min" value="${isDone && mins ? mins : ''}"
+          class="w-10 text-center text-[11px] font-extrabold text-ink focus:outline-none bg-transparent" />
+        <span class="text-[10px] font-bold text-inkLight">m</span>
+      `;
+      const customInput = customWrap.querySelector('input');
+      customInput.addEventListener('change', () => {
+        const v = Math.max(1, Math.min(300, parseInt(customInput.value, 10) || 0));
+        if (v > 0) {
+          updateEntry(profile.id, dateKey, { [doneKey]: true, [minsKey]: v });
+          renderAll();
+        }
+      });
+
+      row.appendChild(customWrap);
+      card.appendChild(row);
+      return card;
+    }
+
+    // =========================================================================
+    // RENDERING: TODAY DASHBOARD TAB
+    // =========================================================================
+    function renderTodayDashboard() {
+      const today = getTodayParts();
+      document.getElementById('today-header-date').textContent = formatReadableDate(today.key).replace(' (Today)', '');
+
+      const container = document.getElementById('today-cards-container');
+      container.innerHTML = '';
+
+      state.profiles.forEach(profile => {
+        const theme = THEMES[profile.theme] || THEMES.mint;
+        const entry = getEntry(profile.id, today.key);
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-[26px] p-4 shadow-soft border border-creamDark/70 space-y-3';
+
+        // Header Row
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between';
+        header.innerHTML = `
+          <button class="open-cal flex items-center gap-2.5 text-left">
+            <span class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background:${theme.pillBg}">${getProfileIconHtml(profile, 28)}</span>
+            <div>
+              <h3 class="font-display text-sm font-extrabold text-ink">${escapeHtml(profile.name)}</h3>
+              <p class="text-[11px] font-bold text-inkLight">Tap to open calendar</p>
+            </div>
+          </button>
+        `;
+        header.querySelector('.open-cal').addEventListener('click', () => {
+          state.activeProfileId = profile.id;
+          state.activeTab = 'calendar';
+          state.selectedDateKey = today.key;
+          state.viewYear = today.year;
+          state.viewMonth = today.month;
+          saveState();
+          renderAll();
+        });
+        card.appendChild(header);
+
+        // Quick Controls by Profile Type
+        if (profile.type === 'gym') {
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-2 gap-2';
+          const opts = [
+            { key: 'yes', icon: 'gym_went', label: profile.yesLabel || 'Went', st: { bg: '#D8F5E3', bd: '#6EE7B7', tx: '#047857' } },
+            { key: 'no', icon: 'gym_missed', label: profile.noLabel || 'Missed', st: { bg: '#FFE0DC', bd: '#FDA4AF', tx: '#BE123C' } },
+            { key: 'third', icon: 'gym_absent', label: profile.thirdLabel || 'Trainer Absent', st: { bg: '#FFF0C2', bd: '#FCD34D', tx: '#B45309' } },
+            { key: null, icon: 'clear', label: 'Clear', st: { bg: '#FAF3E8', bd: '#EFE4D6', tx: '#4E3A32' } }
+          ];
+          opts.forEach(o => {
+            const active = o.key !== null && entry.status === o.key;
+            const b = document.createElement('button');
+            b.className = 'bounce-tap min-h-[48px] py-2 px-2 rounded-2xl text-[11px] font-extrabold border-2 flex items-center justify-center gap-1.5';
+            b.style.backgroundColor = active ? o.st.bg : '#FFFBF5';
+            b.style.borderColor = active ? o.st.bd : '#EFE4D6';
+            b.style.color = active ? o.st.tx : '#4E3A32';
+            b.innerHTML = `${kawaiiIcon(o.icon, 26)}<span class="truncate">${escapeHtml(o.label)}</span>`;
+            b.addEventListener('click', (e) => {
+              const next = o.key === null ? null : (active ? null : o.key);
+              updateEntry(profile.id, today.key, { status: next });
+              if (next === 'yes') triggerSparkles(e.currentTarget, '💖');
+              else if (next === 'third') triggerZzzBubbles(e.currentTarget);
+              renderTodayDashboard();
+            });
+            row.appendChild(b);
+          });
+          card.appendChild(row);
+
+        } else if (profile.type === 'yoga') {
+          const s1 = Boolean(entry.s1Done);
+          const s2 = Boolean(entry.s2Done);
+          const s1m = Number(entry.s1Mins) || 0;
+          const s2m = Number(entry.s2Mins) || 0;
+
+          const wrap = document.createElement('div');
+          wrap.className = 'space-y-2';
+          wrap.appendChild(buildYogaSessionCard(profile, today.key, 1, 'Morning 🌅', s1, s1m, theme));
+          wrap.appendChild(buildYogaSessionCard(profile, today.key, 2, 'Evening 🌙', s2, s2m, theme));
+          card.appendChild(wrap);
+
+        } else {
+          // Standard or Billing
+          const isMilk = profile.type === 'billing' && profile.id === 'prof_milk';
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-2 gap-2';
+          const opts = [
+            { key: 'yes', iconHtml: isMilk ? kawaiiIcon('milk_yes', 24) : `<span>${profile.emoji}</span>`, label: profile.yesLabel || 'Yes', st: { bg: theme.tileBg, bd: theme.tileBorder, tx: theme.tileText } },
+            { key: 'no', iconHtml: isMilk ? kawaiiIcon('milk_no', 24) : `<span>✖️</span>`, label: profile.noLabel || 'No', st: { bg: '#FFE4E6', bd: '#FDA4AF', tx: '#BE123C' } }
+          ];
+          opts.forEach(o => {
+            const active = entry.status === o.key;
+            const b = document.createElement('button');
+            b.className = 'bounce-tap min-h-[46px] py-2 px-2 rounded-2xl text-xs font-extrabold border-2 flex items-center justify-center gap-1.5';
+            b.style.backgroundColor = active ? o.st.bg : '#FFFBF5';
+            b.style.borderColor = active ? o.st.bd : '#EFE4D6';
+            b.style.color = active ? o.st.tx : '#4E3A32';
+            b.innerHTML = `${o.iconHtml}<span class="truncate">${escapeHtml(o.label)}</span>`;
+            b.addEventListener('click', (e) => {
+              const next = active ? null : o.key;
+              updateEntry(profile.id, today.key, { status: next });
+              if (next === 'yes') triggerSparkles(e.currentTarget, profile.emoji);
+              renderTodayDashboard();
+            });
+            row.appendChild(b);
+          });
+          card.appendChild(row);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // RENDERING: INSIGHTS TAB
+    // =========================================================================
+    function renderInsightsView() {
+      document.getElementById('ins-month-label').textContent = `${MONTH_NAMES[state.viewMonth]} ${state.viewYear}`;
+      const container = document.getElementById('insights-cards-container');
+      container.innerHTML = '';
+
+      state.profiles.forEach(profile => {
+        const theme = THEMES[profile.theme] || THEMES.mint;
+        const stats = computeProfileStats(profile, state.viewYear, state.viewMonth);
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-[28px] p-4 shadow-soft border border-creamDark/70 space-y-3';
+
+        if (profile.type === 'yoga') {
+          const maxSessions = stats.daysInMonth * 2;
+          const pct = maxSessions > 0 ? Math.min(100, Math.round((stats.totalSessions / maxSessions) * 100)) : 0;
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background:${theme.pillBg}">${getProfileIconHtml(profile, 26)}</span>
+                <h3 class="font-display text-sm font-extrabold text-ink">${escapeHtml(profile.name)}</h3>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:${theme.pillBg};color:${theme.pillText}">🔥 ${stats.streak}d streak</span>
+            </div>
+
+            <div class="w-full h-2.5 bg-creamSoft rounded-full overflow-hidden p-0.5 border border-creamDark/60">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%;background:${theme.bar}"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-creamSoft/80 rounded-2xl p-2.5 text-center border border-creamDark/50">
+                <p class="text-[10px] font-extrabold text-inkLight uppercase">Sessions Done</p>
+                <p class="font-display text-lg font-extrabold text-ink">${stats.totalSessions}</p>
+                <p class="text-[10px] font-bold text-inkLight">🌅 ${stats.morningSessions} · 🌙 ${stats.eveningSessions}</p>
+              </div>
+              <div class="bg-creamSoft/80 rounded-2xl p-2.5 text-center border border-creamDark/50">
+                <p class="text-[10px] font-extrabold text-inkLight uppercase">Full 2/2 Days</p>
+                <p class="font-display text-lg font-extrabold" style="color:${theme.pillText}">${stats.fullDays}</p>
+              </div>
+              <div class="bg-creamSoft/80 rounded-2xl p-2.5 text-center border border-creamDark/50">
+                <p class="text-[10px] font-extrabold text-inkLight uppercase">Total Yoga Time</p>
+                <p class="font-display text-base font-extrabold text-ink">${formatMinutes(stats.totalMinutes)}</p>
+              </div>
+              <div class="bg-creamSoft/80 rounded-2xl p-2.5 text-center border border-creamDark/50">
+                <p class="text-[10px] font-extrabold text-inkLight uppercase">Avg / Session</p>
+                <p class="font-display text-base font-extrabold text-ink">${formatMinutes(stats.avgMins)}</p>
+              </div>
+            </div>
+          `;
+        } else if (profile.type === 'gym') {
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background:${theme.pillBg}">${getProfileIconHtml(profile, 26)}</span>
+                <div>
+                  <h3 class="font-display text-sm font-extrabold text-ink">${escapeHtml(profile.name)}</h3>
+                  <p class="text-[10px] font-bold text-inkLight">Best streak: ${stats.bestStreak}d</p>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:${theme.pillBg};color:${theme.pillText}">${stats.attendancePct}% Attendance</span>
+            </div>
+
+            <div class="w-full h-2.5 bg-creamSoft rounded-full overflow-hidden p-0.5 border border-creamDark/60">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${stats.attendancePct}%;background:${theme.bar}"></div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5">
+              <div class="bg-creamSoft/80 rounded-2xl p-2 text-center border border-creamDark/50 flex flex-col items-center">
+                ${kawaiiIcon('gym_went', 20)}
+                <p class="text-[9px] font-extrabold text-inkLight uppercase truncate mt-0.5">${escapeHtml(profile.yesLabel || 'Went')}</p>
+                <p class="font-display text-base font-extrabold text-emerald-600">${stats.yesCount}</p>
+              </div>
+              <div class="bg-creamSoft/80 rounded-2xl p-2 text-center border border-creamDark/50 flex flex-col items-center">
+                ${kawaiiIcon('gym_missed', 20)}
+                <p class="text-[9px] font-extrabold text-inkLight uppercase truncate mt-0.5">${escapeHtml(profile.noLabel || 'Missed')}</p>
+                <p class="font-display text-base font-extrabold text-rose-500">${stats.noCount}</p>
+              </div>
+              <div class="bg-creamSoft/80 rounded-2xl p-2 text-center border border-creamDark/50 flex flex-col items-center">
+                ${kawaiiIcon('gym_absent', 20)}
+                <p class="text-[9px] font-extrabold text-inkLight uppercase truncate mt-0.5">Absent</p>
+                <p class="font-display text-base font-extrabold text-amber-600">${stats.thirdCount}</p>
+              </div>
+              <div class="bg-creamSoft/80 rounded-2xl p-2 text-center border border-creamDark/50 flex flex-col items-center justify-center">
+                <span class="text-sm leading-none">🔥</span>
+                <p class="text-[9px] font-extrabold text-inkLight uppercase mt-0.5">Streak</p>
+                <p class="font-display text-base font-extrabold text-amber-500">${stats.streak}d</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl px-3 py-2 bg-[#FFF0C2]/70 border border-amber-200/80 flex items-center gap-2 text-[11px] font-extrabold text-amber-800">
+              ${kawaiiIcon('gym_absent', 18)}
+              <span>Trainer Absent keeps your streak safe!</span>
+            </div>
+          `;
+        } else {
+          // Standard or Billing
+          const rate = Number(profile.dailyRate) || 0;
+          const billHtml = rate > 0
+            ? `<div class="rounded-2xl p-3 flex items-center justify-between border" style="background:${theme.softBg};border-color:${theme.softBorder}">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">🧾</span>
+                  <div>
+                    <p class="text-[11px] font-extrabold text-ink">Estimated Monthly Bill</p>
+                    <p class="text-[10px] font-bold text-inkLight">${stats.yesCount} days × ₹${rate}/day</p>
+                  </div>
+                </div>
+                <span class="font-display text-base font-extrabold text-ink">₹${(stats.yesCount * rate).toLocaleString('en-IN')}</span>
+              </div>`
+            : '';
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background:${theme.pillBg}">${getProfileIconHtml(profile, 26)}</span>
+                <h3 class="font-display text-sm font-extrabold text-ink">${escapeHtml(profile.name)}</h3>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:${theme.pillBg};color:${theme.pillText}">${stats.attendancePct}%</span>
+            </div>
+
+            <div class="w-full h-2.5 bg-creamSoft rounded-full overflow-hidden p-0.5 border border-creamDark/60">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${stats.attendancePct}%;background:${theme.bar}"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-creamSoft/80 rounded-2xl p-2.5 text-center border border-creamDark/50">
+                <p class="text-[10px] font-extrabold text-inkLight uppercase truncate">${escapeHtml(profile.yesLabel || 'Yes')}</p>
+                <p class="font-display text-lg font-extrabold text-ink">${stats.yesCount}</p>
+              </div>
+              <div class="bg-creamSoft/80 rounded-2xl p-2.5 text-center border border-creamDark/50">
+                <p class="text-[10px] font-extrabold text-inkLight uppercase truncate">${escapeHtml(profile.noLabel || 'No')}</p>
+                <p class="font-display text-lg font-extrabold text-rose-500">${stats.noCount}</p>
+              </div>
+              <div class="bg-creamSoft/80 rounded-2xl p-2.5 text-center border border-creamDark/50">
+                <p class="text-[10px] font-extrabold text-inkLight uppercase">Streak</p>
+                <p class="font-display text-lg font-extrabold text-amber-500">🔥${stats.streak}d</p>
+              </div>
+            </div>
+            ${billHtml}
+          `;
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // COPY MONTHLY SUMMARY (WHATSAPP / NOTES)
+    // =========================================================================
+    function copyMonthlyReport() {
+      const monthTitle = `${MONTH_NAMES[state.viewMonth]} ${state.viewYear}`;
+      const lines = [`✨ Daydot Monthly Summary — ${monthTitle}`, ''];
+
+      state.profiles.forEach(p => {
+        const s = computeProfileStats(p, state.viewYear, state.viewMonth);
+        if (p.type === 'gym') {
+          lines.push(`${p.emoji} ${p.name}: ${s.yesCount} ${p.yesLabel || 'Went'} | ${s.noCount} ${p.noLabel || 'Missed'} | ${s.thirdCount} ${p.thirdLabel || 'Trainer Absent'} (${s.attendancePct}% · 🔥${s.streak}d)`);
+        } else if (p.type === 'yoga') {
+          lines.push(`${p.emoji} ${p.name}: ${s.totalSessions} sessions (${s.fullDays} full 2/2 days) · Total ${formatMinutes(s.totalMinutes)} · Avg ${formatMinutes(s.avgMins)}/session · 🔥${s.streak}d`);
+        } else {
+          const rate = Number(p.dailyRate) || 0;
+          const bill = rate > 0 ? ` · 🧾 ₹${(s.yesCount * rate).toLocaleString('en-IN')}` : '';
+          lines.push(`${p.emoji} ${p.name}: ${s.yesCount} ${p.yesLabel || 'Yes'} | ${s.noCount} ${p.noLabel || 'No'} (${s.attendancePct}%)${bill}`);
+        }
+      });
+
+      const text = lines.join('\n');
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Daydot summary copied! 📋');
+      } catch (err) {
+        showToast('Could not copy summary');
+      }
+    }
+
+    // =========================================================================
+    // PROFILE CREATOR / EDITOR MODAL
+    // =========================================================================
+    let modalType = 'standard';
+    let modalEmoji = '✨';
+    let modalTheme = 'blush';
+
+    function openProfileModal(profileToEdit) {
+      const modal = document.getElementById('modal-profile');
+      const deleteBtn = document.getElementById('btn-delete-profile');
+
+      if (profileToEdit) {
+        document.getElementById('modal-profile-title').textContent = 'Edit Profile';
+        document.getElementById('input-profile-id').value = profileToEdit.id;
+        document.getElementById('input-profile-name').value = profileToEdit.name;
+        document.getElementById('input-yes-label').value = profileToEdit.yesLabel || 'Yes';
+        document.getElementById('input-no-label').value = profileToEdit.noLabel || 'No';
+        document.getElementById('input-third-label').value = profileToEdit.thirdLabel || 'Trainer Absent';
+        document.getElementById('input-daily-rate').value = profileToEdit.dailyRate || '';
+        modalType = profileToEdit.type || 'standard';
+        modalEmoji = profileToEdit.emoji || '✨';
+        modalTheme = profileToEdit.theme || 'mint';
+        deleteBtn.classList.toggle('hidden', state.profiles.length <= 1);
+      } else {
+        document.getElementById('modal-profile-title').textContent = 'Create New Profile';
+        document.getElementById('input-profile-id').value = '';
+        document.getElementById('input-profile-name').value = '';
+        document.getElementById('input-yes-label').value = 'Yes';
+        document.getElementById('input-no-label').value = 'No';
+        document.getElementById('input-third-label').value = 'Trainer Absent';
+        document.getElementById('input-daily-rate').value = '';
+        modalType = 'standard';
+        modalEmoji = '✨';
+        modalTheme = 'blush';
+        deleteBtn.classList.add('hidden');
+      }
+
+      syncModalTypeUI();
+      renderEmojiPicker();
+      renderThemePicker();
+      modal.classList.remove('hidden');
+    }
+
+    function syncModalTypeUI() {
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        const active = btn.dataset.type === modalType;
+        btn.style.backgroundColor = active ? '#FFFBEB' : '#FFFFFF';
+        btn.style.borderColor = active ? '#F59E0B' : '#EFE5D8';
+      });
+
+      document.getElementById('field-binary-labels').classList.toggle('hidden', modalType === 'yoga');
+      document.getElementById('field-third-label').classList.toggle('hidden', modalType !== 'gym');
+      document.getElementById('field-daily-rate').classList.toggle('hidden', modalType !== 'billing');
+    }
+
+    function renderEmojiPicker() {
+      const grid = document.getElementById('emoji-picker-grid');
+      grid.innerHTML = '';
+      EMOJI_LIST.forEach(em => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `bounce-tap aspect-square rounded-2xl text-lg flex items-center justify-center border-2 ${
+          modalEmoji === em ? 'bg-amber-100/80 border-amber-400 scale-105' : 'bg-white border-creamDark/70'
+        }`;
+        b.textContent = em;
+        b.addEventListener('click', () => { modalEmoji = em; renderEmojiPicker(); });
+        grid.appendChild(b);
+      });
+    }
+
+    function renderThemePicker() {
+      const grid = document.getElementById('theme-picker-grid');
+      grid.innerHTML = '';
+      Object.values(THEMES).forEach(th => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `bounce-tap aspect-square rounded-2xl border-2 flex items-center justify-center ${
+          modalTheme === th.id ? 'border-ink scale-105' : 'border-white'
+        }`;
+        b.style.backgroundColor = th.swatch;
+        if (modalTheme === th.id) b.innerHTML = '<span class="text-xs font-black text-ink">✓</span>';
+        b.addEventListener('click', () => { modalTheme = th.id; renderThemePicker(); });
+        grid.appendChild(b);
+      });
+    }
+
+    // Custom Confirm Modal
+    let confirmCallback = null;
+    function showConfirm(title, msg, cb) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = msg;
+      confirmCallback = cb;
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    function initEvents() {
+      const shiftMonth = (delta) => {
+        state.viewMonth += delta;
+        if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear--; }
+        else if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear++; }
+        saveState();
+        renderAll();
+      };
+
+      document.getElementById('btn-prev-month').addEventListener('click', () => shiftMonth(-1));
+      document.getElementById('btn-next-month').addEventListener('click', () => shiftMonth(1));
+      document.getElementById('btn-ins-prev').addEventListener('click', () => shiftMonth(-1));
+      document.getElementById('btn-ins-next').addEventListener('click', () => shiftMonth(1));
+
+      document.getElementById('btn-today').addEventListener('click', () => {
+        const t = getTodayParts();
+        state.viewYear = t.year;
+        state.viewMonth = t.month;
+        state.selectedDateKey = t.key;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btn-quicktap-toggle').addEventListener('click', () => {
+        state.quickTapMode = !state.quickTapMode;
+        saveState();
+        renderCalendar();
+        showToast(state.quickTapMode ? 'Quick Tap enabled ✨' : 'Quick Tap off (select only)');
+      });
+
+      // Auto-saving Daily Note
+      let noteTimer = null;
+      const noteInput = document.getElementById('day-note-input');
+      const noteBadge = document.getElementById('note-autosave-status');
+      noteInput.addEventListener('input', () => {
+        const profile = getActiveProfile();
+        updateEntry(profile.id, state.selectedDateKey, { note: noteInput.value });
+        renderCalendar(); // update tiny note dot
+        noteBadge.classList.remove('opacity-0');
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => noteBadge.classList.add('opacity-0'), 1200);
+      });
+
+      // Bottom Nav
+      document.getElementById('tab-calendar').addEventListener('click', () => { state.activeTab = 'calendar'; saveState(); renderAll(); });
+      document.getElementById('tab-today').addEventListener('click', () => { state.activeTab = 'today'; saveState(); renderAll(); });
+      document.getElementById('tab-insights').addEventListener('click', () => { state.activeTab = 'insights'; saveState(); renderAll(); });
+
+      document.getElementById('btn-today-add-profile').addEventListener('click', () => openProfileModal(null));
+      document.getElementById('btn-header-copy').addEventListener('click', copyMonthlyReport);
+      document.getElementById('btn-copy-full-report').addEventListener('click', copyMonthlyReport);
+
+      // Manage Modal
+      document.getElementById('btn-header-manage').addEventListener('click', () => {
+        const p = getActiveProfile();
+        document.getElementById('clear-month-sub').textContent = `Reset ${MONTH_NAMES[state.viewMonth]} entries for ${p.name}`;
+        document.getElementById('modal-manage').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-manage').addEventListener('click', () => document.getElementById('modal-manage').classList.add('hidden'));
+      document.getElementById('btn-manage-edit').addEventListener('click', () => {
+        document.getElementById('modal-manage').classList.add('hidden');
+        openProfileModal(getActiveProfile());
+      });
+      document.getElementById('btn-manage-copy').addEventListener('click', () => {
+        document.getElementById('modal-manage').classList.add('hidden');
+        copyMonthlyReport();
+      });
+      document.getElementById('btn-manage-clear-month').addEventListener('click', () => {
+        document.getElementById('modal-manage').classList.add('hidden');
+        const p = getActiveProfile();
+        const prefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}-`;
+        showConfirm(`Clear ${MONTH_NAMES[state.viewMonth]}?`, `Remove all entries for "${p.name}" in ${MONTH_NAMES[state.viewMonth]} ${state.viewYear}?`, () => {
+          if (state.records[p.id]) {
+            Object.keys(state.records[p.id]).forEach(k => { if (k.startsWith(prefix)) delete state.records[p.id][k]; });
+          }
+          saveState();
+          renderAll();
+          showToast('Month cleared 🧹');
+        });
+      });
+
+      // Profile Modal
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalType = btn.dataset.type;
+          syncModalTypeUI();
+        });
+      });
+      document.getElementById('btn-close-profile-modal').addEventListener('click', () => document.getElementById('modal-profile').classList.add('hidden'));
+
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('input-profile-id').value;
+        const name = document.getElementById('input-profile-name').value.trim();
+        if (!name) return;
+
+        const payload = {
+          name,
+          emoji: modalEmoji,
+          type: modalType,
+          theme: modalTheme,
+          yesLabel: document.getElementById('input-yes-label').value.trim() || 'Yes',
+          noLabel: document.getElementById('input-no-label').value.trim() || 'No',
+          thirdLabel: document.getElementById('input-third-label').value.trim() || 'Trainer Absent',
+          dailyRate: modalType === 'billing' ? Math.max(0, Number(document.getElementById('input-daily-rate').value) || 0) : 0
+        };
+
+        if (id) {
+          const idx = state.profiles.findIndex(p => p.id === id);
+          if (idx !== -1) state.profiles[idx] = { ...state.profiles[idx], ...payload };
+          showToast('Profile updated ✨');
+        } else {
+          const newId = 'prof_' + Date.now();
+          state.profiles.push({ id: newId, ...payload });
+          state.activeProfileId = newId;
+          showToast('Profile created 🎉');
+        }
+
+        saveState();
+        document.getElementById('modal-profile').classList.add('hidden');
+        renderAll();
+      });
+
+      document.getElementById('btn-delete-profile').addEventListener('click', () => {
+        const id = document.getElementById('input-profile-id').value;
+        const prof = state.profiles.find(p => p.id === id);
+        if (!prof || state.profiles.length <= 1) return;
+        showConfirm(`Delete "${prof.name}"?`, 'All history for this profile will be permanently removed.', () => {
+          state.profiles = state.profiles.filter(p => p.id !== id);
+          delete state.records[id];
+          if (state.activeProfileId === id) state.activeProfileId = state.profiles[0].id;
+          saveState();
+          document.getElementById('modal-profile').classList.add('hidden');
+          renderAll();
+          showToast('Profile deleted');
+        });
+      });
+
+      // Confirm Modal
+      document.getElementById('btn-confirm-cancel').addEventListener('click', () => {
+        document.getElementById('modal-confirm').classList.add('hidden');
+        confirmCallback = null;
+      });
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        if (confirmCallback) confirmCallback();
+        document.getElementById('modal-confirm').classList.add('hidden');
+        confirmCallback = null;
+      });
+
+      // Status clock
+      const updateClock = () => {
+        const el = document.getElementById('status-time');
+        if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      };
+      updateClock();
+      setInterval(updateClock, 30000);
+    }
+
+    initEvents();
+    renderAll();
+  </script>
+</body>
+</html>
